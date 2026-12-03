@@ -5,6 +5,28 @@ before implementation, and application changes remain small enough to inspect.
 
 ## Learning project status: complete
 
+The original learning scope remains complete. Transactional audit logging is
+now an explicitly approved extension; its incremental status is tracked below.
+
+## Active extension: transactional audit logging
+
+The accepted contract is in `docs/audit-logging-design.md`. Audit data shares
+the business database but lives in a separately protected `audit` schema.
+
+- [x] Define the successful-read/write audit contract and endpoint coverage.
+- [x] Add audit options, entity, mapping, and model regression test.
+- [x] Generate and inspect the first audit migration without applying it.
+- [ ] Provision restricted runtime, developer, reviewer, and migration roles.
+- [ ] Apply the reviewed migration explicitly through the .NET CLI.
+- [ ] Add shared transaction enforcement and allowlisted audit details.
+- [ ] Verify actual PostgreSQL atomicity, coverage, and RBAC permissions.
+- [ ] Measure overhead and replace the earlier Elasticsearch draw.io proposal.
+
+Current scope adds no runtime logging. `Audit.Enabled` remains false until
+enforcement is implemented. An audit schema alone does not enforce RBAC.
+
+## Original learning scope
+
 Star Dust Travel Agency is complete as a **learning project**, not as a
 production-complete travel-agency product. Its purpose was to teach the major
 connections in a modern web application through a small number of complete

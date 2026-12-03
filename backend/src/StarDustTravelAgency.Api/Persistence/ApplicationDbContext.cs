@@ -1,19 +1,22 @@
 using Microsoft.EntityFrameworkCore;
+using StarDustTravelAgency.Api.Auditing;
 using StarDustTravelAgency.Api.Domain.Entities;
 using TravelRoute = StarDustTravelAgency.Api.Domain.Entities.Route;
 
-// Defines the EF Core unit of work that connects domain entities to PostgreSQL.
-// Program registers it, while configuration classes supply relational mappings.
+// Defines the EF Core unit of work for business data and the audit schema.
+// Program registers it; configuration classes supply both sets of mappings.
 namespace StarDustTravelAgency.Api.Persistence;
 
 /// <summary>
-/// Exposes domain DbSets and loads all entity configuration classes.
-/// Program registers it and ReferenceDataSeeder populates it.
+/// Exposes business and audit DbSets and loads their configuration classes.
+/// Program registers it; ReferenceDataSeeder populates only business data.
 /// </summary>
 public sealed class ApplicationDbContext(
     DbContextOptions<ApplicationDbContext> options)
     : DbContext(options)
 {
+    public DbSet<AuditEvent> AuditEvents => Set<AuditEvent>();
+
     public DbSet<Booking> Bookings => Set<Booking>();
 
     public DbSet<Destination> Destinations => Set<Destination>();

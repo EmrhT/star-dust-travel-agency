@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using Npgsql;
+using StarDustTravelAgency.Api.Auditing;
 using StarDustTravelAgency.Api.Health;
 using StarDustTravelAgency.Api.Persistence;
 using StarDustTravelAgency.Api.Persistence.Seeding;
@@ -15,8 +16,12 @@ using StarDustTravelAgency.Api.Services.Bookings;
 using StarDustTravelAgency.Api.Services.Journeys;
 
 // Composes authentication, controllers, persistence, and health checks.
-// It joins Keycloak token validation, authorization, EF Core, and PostgreSQL.
+// Binds audit options; transactional audit enforcement is a later slice.
+// Joins Keycloak token validation, authorization, EF Core, and PostgreSQL.
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddOptions<AuditOptions>()
+    .Bind(builder.Configuration.GetSection(AuditOptions.SectionName));
 
 builder.Host.ConfigureHostOptions(options =>
 {
