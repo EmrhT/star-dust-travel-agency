@@ -16,11 +16,12 @@ the business database but lives in a separately protected `audit` schema.
 - [x] Define the successful-read/write audit contract and endpoint coverage.
 - [x] Add audit options, entity, mapping, and model regression test.
 - [x] Generate and inspect the first audit migration without applying it.
-- [ ] Provision restricted runtime, developer, reviewer, and migration roles.
+- [x] Provision restricted runtime, developer, reviewer, and migration roles.
   - [x] Prepare provisioning/inspection SQL and separate runtime configuration.
   - [x] Verify role grants and repeatability in isolated PostgreSQL 18.
-  - [ ] Execute provisioning, set passwords, and verify effective access.
+  - [x] Execute provisioning, set passwords, and verify effective access.
 - [ ] Apply the reviewed migration explicitly through the .NET CLI.
+  - [x] Verify the live runtime login and prepare the migration-owner command.
 - [ ] Add shared transaction enforcement and allowlisted audit details.
 - [ ] Verify actual PostgreSQL atomicity, coverage, and RBAC permissions.
 - [ ] Measure overhead and replace the earlier Elasticsearch draw.io proposal.

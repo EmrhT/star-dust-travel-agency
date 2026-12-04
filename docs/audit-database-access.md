@@ -3,7 +3,7 @@
 This is step 3 of `audit-logging-design.md`, for the existing migrated Star Dust
 database. Run commands from the repository root. Nothing is provisioned
 automatically at application startup. The audit migration remains unapplied
-until the next slice; auditing remains disabled.
+until the explicit step 6 command; auditing remains disabled.
 
 ## Roles and ownership
 
@@ -58,6 +58,13 @@ Do not restart the backend until roles and its password have been configured.
 Existing running containers retain their previous environment until recreated.
 
 ## 2. Execute provisioning as the bootstrap administrator
+
+The PostgreSQL container must already be running for `docker compose exec`.
+Start only PostgreSQL and wait for readiness before executing provisioning:
+
+```bash
+docker compose up -d --wait postgres
+```
 
 This administrative operation uses psql because EF migrations must not create
 their own privileged login. Application schema migrations and seed commands
@@ -141,17 +148,75 @@ Then recreate only the backend to load its new credentials:
 docker compose up -d --no-deps --force-recreate backend
 ```
 
-Check readiness and the existing journey/booking screens. The audit table is
-not queried by current code, so its pending migration does not block this
-runtime change. Auditing is still not enforced in this slice.
+That command intentionally touches only the backend. If Keycloak and the
+frontend are stopped, start them and wait for health checks:
 
-## Next checkpoint: migration under its owner
+```bash
+docker compose up -d --wait keycloak frontend
+docker compose ps
+```
 
-Do not apply the audit migration in this provisioning slice. We will supply
-the host .NET CLI command using the migration login in the next checkpoint.
-That command must receive a migration connection string; it must not reuse
-the API's runtime credentials. It also performs EF's existing reference-data
-seeding, which is why it needs the migration role's business-table ownership.
+All four services must be running before testing login and application pages.
+Check database readiness through the frontend container:
+
+```bash
+docker compose exec -T frontend \
+  wget -qO- http://backend:8080/health/ready
+```
+
+Expect `Healthy`. Then check the existing journey/booking screens. The audit
+table is not queried by current code, so its pending migration does not block
+this runtime change. Auditing is still not enforced in this slice.
+
+## 6. Apply the migration under its owner
+
+Proceed only after provisioning and runtime verification have succeeded.
+The reviewed target is `20261203204007_AddApplicationAudit`. Applying that
+target creates the audit table, records migration history, and invokes EF's
+existing idempotent reference-data seeding. It does not activate auditing.
+
+Run the following in Bash on the host, from the repository root. The current
+local database is `star_dust`, exposed on port 5432; adjust those two values if
+using another deployment. Supply the migrator password, not APP_DB_PASSWORD.
+
+```bash
+(
+  set -e
+  audit_project=backend/src/StarDustTravelAgency.Api
+  dotnet build "$audit_project" --no-restore \
+    --disable-build-servers -m:1
+
+  read -r -s -p 'Migration database password: ' audit_migration_password
+  printf '\n'
+
+  audit_connection='Host=127.0.0.1;Port=5432;Database=star_dust;'
+  audit_connection+='Username=star_dust_migrator;Include Error Detail=false'
+
+  ConnectionStrings__Postgres="$audit_connection" \
+  PGPASSWORD="$audit_migration_password" \
+    dotnet ef database update 20261203204007_AddApplicationAudit \
+      --project "$audit_project" \
+      --startup-project "$audit_project" \
+      --no-build
+)
+```
+
+The subshell confines the variables to this command block. Npgsql reads the
+password from PGPASSWORD when the connection string omits Password, so special
+characters need no connection-string escaping. Do not enable shell tracing or
+print the password. It is not placed in shell history or CLI arguments, but it
+is temporarily present in the child process environment.
+
+Specifying ConnectionStrings__Postgres lets Program construct its DbContext
+at design time. Explicitly naming the target prevents a later migration from
+being applied accidentally. Run as `star_dust_migrator` so its default table
+grants give runtime INSERT and reviewer SELECT on the new audit table.
+
+After success, rerun step 4's inspection script. The audit-table flag should be
+true, and its permission matrix should match the documented roles. There is
+no need to rerun provisioning just to apply the default grants. No backend
+restart is needed for this table-only change. The next code slice adds the
+transaction filter; until then, the new table should remain empty.
 
 Keep bootstrap credentials for recovery and future provisioning. Do not demote
 or delete the initialization role, change Keycloak credentials, or delete the
@@ -168,10 +233,19 @@ Developer audit SELECT failed; reviewer SELECT succeeded and DELETE failed.
 The inspection report matched the expected matrix. The test container was
 removed; this does not provision or verify the user's running database.
 
+The running local stack has since been inspected using read-only checks:
+all services are healthy, table ownership and schema permissions match the
+plan, both login passwords are set, and backend readiness opened a connection
+as `star_dust_runtime`. The four previous migrations are applied; the audit
+migration is still pending at the handoff for step 6. Password setup was
+checked without displaying stored password hashes or plaintext secrets.
+
 ## PostgreSQL references
 
 - [Default privileges][defaults]
 - [GRANT](https://www.postgresql.org/docs/18/sql-grant.html)
 - [psql password prompt](https://www.postgresql.org/docs/18/app-psql.html)
+- [Npgsql password sources][npgsql]
 
 [defaults]: https://www.postgresql.org/docs/18/sql-alterdefaultprivileges.html
+[npgsql]: https://www.npgsql.org/doc/connection-string-parameters.html
