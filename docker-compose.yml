@@ -1,4 +1,5 @@
 # Orchestrates the browser, ASP.NET API, and PostgreSQL development stack.
+# Runtime database credentials are separate from PostgreSQL administration.
 # Health-based dependencies preserve their runtime startup relationship.
 name: star-dust-travel-agency
 
@@ -72,8 +73,8 @@ services:
         Host=postgres;
         Port=5432;
         Database=${POSTGRES_DB:-star_dust};
-        Username=${POSTGRES_USER:-star_dust};
-        Password=${POSTGRES_PASSWORD};
+        Username=star_dust_runtime;
+        Password=${APP_DB_PASSWORD:?Set APP_DB_PASSWORD after role setup};
         Include Error Detail=false
       Swagger__Enabled: "true"
     ports:

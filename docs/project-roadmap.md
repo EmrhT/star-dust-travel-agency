@@ -17,6 +17,9 @@ the business database but lives in a separately protected `audit` schema.
 - [x] Add audit options, entity, mapping, and model regression test.
 - [x] Generate and inspect the first audit migration without applying it.
 - [ ] Provision restricted runtime, developer, reviewer, and migration roles.
+  - [x] Prepare provisioning/inspection SQL and separate runtime configuration.
+  - [x] Verify role grants and repeatability in isolated PostgreSQL 18.
+  - [ ] Execute provisioning, set passwords, and verify effective access.
 - [ ] Apply the reviewed migration explicitly through the .NET CLI.
 - [ ] Add shared transaction enforcement and allowlisted audit details.
 - [ ] Verify actual PostgreSQL atomicity, coverage, and RBAC permissions.

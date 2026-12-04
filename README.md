@@ -33,7 +33,9 @@ workflow. The build images supply those toolchains.
    cp .env.example .env
    ```
 
-2. Replace the development database password in `.env`.
+2. Replace the database and runtime passwords in `.env`. Before starting the
+   backend, provision its restricted database login using
+   [the audit access guide](docs/audit-database-access.md).
 
 3. Build and start the stack:
 

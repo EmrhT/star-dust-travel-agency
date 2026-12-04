@@ -4,8 +4,8 @@
 
 This is an approved extension to the completed learning project. Steps 1 and 2
 define the contract, options, EF Core model, and an unapplied migration. No
-requests are audited yet. RBAC provisioning and transaction enforcement are
-later slices. The schema alone does not enforce permissions or append-only use.
+requests are audited yet. RBAC scripts are prepared in step 3; execution and
+verification are manual. The schema alone does not enforce append-only use.
 
 PostgreSQL is the audit destination. The existing application database contains
 an `audit` schema with one table per application: `audit.star_dust_events` for
@@ -117,7 +117,11 @@ After enforcement is implemented:
 Configuration is not a user-controlled request parameter. Changes in a running
 container may require a restart depending on how configuration is provided.
 
-## Planned access separation
+## Access separation
+
+Provisioning instructions and checks are in `audit-database-access.md`.
+Compose uses `star_dust_runtime`; migration commands use `star_dust_migrator`.
+The scripts have to be executed explicitly before restarting the backend.
 
 | Role | Audit permissions |
 | --- | --- |
