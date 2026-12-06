@@ -1,18 +1,22 @@
 using Microsoft.EntityFrameworkCore;
+using StarDustTravelAgency.Api.Auditing;
 using StarDustTravelAgency.Api.Domain.Entities;
 using StarDustTravelAgency.Api.Domain.Enums;
 using StarDustTravelAgency.Api.Persistence;
 
 // Creates and queries identity-owned Bookings against scheduled Journeys.
 // BookingsController supplies the trusted subject read from the validated JWT.
+// AuditContext captures approved fields for TransactionalAuditFilter to save.
 namespace StarDustTravelAgency.Api.Services.Bookings;
 
 /// <summary>
 /// Persists valid Bookings and projects those owned by one trusted subject.
 /// BookingsController translates its results into the public HTTP contract.
+/// AuditContext passes safe booking details to TransactionalAuditFilter.
 /// </summary>
 public sealed class BookingService(
-    ApplicationDbContext context)
+    ApplicationDbContext context,
+    AuditContext auditContext)
 {
     /// <summary>
     /// Queries and projects only Bookings owned by the trusted JWT subject.
@@ -43,8 +47,8 @@ public sealed class BookingService(
     }
 
     /// <summary>
-    /// Creates one Booking for the trusted subject and requested Journey.
-    /// BookingsController maps its outcome to an HTTP response.
+    /// Creates a Booking and supplies allowlisted details to AuditContext.
+    /// The filter commits both; BookingsController maps the service outcome.
     /// </summary>
     public async Task<BookingCreationResult> CreateAsync(
         string userSubject,
@@ -54,19 +58,28 @@ public sealed class BookingService(
         string? specialRequests,
         CancellationToken cancellationToken = default)
     {
-        var journeyStatus = await context.Journeys
+        var journey = await context.Journeys
             .AsNoTracking()
             .Where(journey => journey.Id == journeyId)
-            .Select(journey => (JourneyStatus?)journey.Status)
+            .Select(journey => new
+            {
+                journey.Status,
+                LaunchStation = journey.Route.LaunchStation.Name,
+                Destination = journey.Route.Destination.Name,
+                journey.Direction,
+                journey.DepartureAtUtc,
+                journey.ArrivalAtUtc,
+                Spaceship = journey.Spaceship.Name,
+            })
             .SingleOrDefaultAsync(cancellationToken);
 
-        if (!journeyStatus.HasValue)
+        if (journey is null)
         {
             return BookingCreationResult.WithOutcome(
                 BookingCreationOutcome.JourneyNotFound);
         }
 
-        if (journeyStatus.Value != JourneyStatus.Scheduled)
+        if (journey.Status != JourneyStatus.Scheduled)
         {
             return BookingCreationResult.WithOutcome(
                 BookingCreationOutcome.JourneyUnavailable);
@@ -99,6 +112,18 @@ public sealed class BookingService(
 
         context.Bookings.Add(booking);
         await context.SaveChangesAsync(cancellationToken);
+
+        auditContext.Capture(new
+        {
+            JourneyId = journeyId,
+            NumberOfTravelers = numberOfTravelers,
+            journey.LaunchStation,
+            journey.Destination,
+            Direction = journey.Direction.ToString(),
+            journey.DepartureAtUtc,
+            journey.ArrivalAtUtc,
+            journey.Spaceship,
+        }, booking.Id.ToString());
 
         return new BookingCreationResult(
             BookingCreationOutcome.Created,

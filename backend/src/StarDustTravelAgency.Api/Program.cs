@@ -16,7 +16,7 @@ using StarDustTravelAgency.Api.Services.Bookings;
 using StarDustTravelAgency.Api.Services.Journeys;
 
 // Composes authentication, controllers, persistence, and health checks.
-// Binds audit options; transactional audit enforcement is a later slice.
+// Registers the shared audit context and transactional controller filter.
 // Joins Keycloak token validation, authorization, EF Core, and PostgreSQL.
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,7 +29,8 @@ builder.Host.ConfigureHostOptions(options =>
 });
 
 builder.Services
-    .AddControllers()
+    .AddControllers(options =>
+        options.Filters.AddService<TransactionalAuditFilter>())
     .AddJsonOptions(options =>
         options.JsonSerializerOptions.Converters.Add(
             new JsonStringEnumConverter()));
@@ -38,6 +39,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddScoped<BookingService>();
 builder.Services.AddScoped<JourneyGenerationService>();
 builder.Services.AddScoped<JourneyQueryService>();
+builder.Services.AddScoped<AuditContext>();
+builder.Services.AddScoped<TransactionalAuditFilter>();
 
 var authority = builder.Configuration["Authentication:Authority"];
 if (string.IsNullOrWhiteSpace(authority))
@@ -186,8 +189,8 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions
 app.Run();
 
 /// <summary>
-/// Exposes the top-level host to UnavailablePostgresApiFactory.
-/// WebApplicationFactory uses it to boot API integration tests.
+/// Exposes the top-level host to the health, contract, and audit test factories.
+/// WebApplicationFactory uses it to boot isolated API integration tests.
 /// </summary>
 public partial class Program
 {

@@ -3,11 +3,12 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using StarDustTravelAgency.Api.Auditing;
 using StarDustTravelAgency.Api.Domain.Entities;
 using StarDustTravelAgency.Api.Services.Bookings;
 
 // Exposes identity-owned Booking creation and queries to authenticated users.
-// It reads the validated JWT subject and delegates to BookingService.
+// BookingService and AuditContext share TransactionalAuditFilter's request.
 namespace StarDustTravelAgency.Api.Controllers;
 
 /// <summary>
@@ -18,12 +19,14 @@ namespace StarDustTravelAgency.Api.Controllers;
 [ApiController]
 [Route("api/bookings")]
 public sealed class BookingsController(
-    BookingService bookingService) : ControllerBase
+    BookingService bookingService,
+    AuditContext auditContext) : ControllerBase
 {
     /// <summary>
     /// Returns BookingService rows owned by the validated JWT subject.
     /// </summary>
     [HttpGet("mine")]
+    [AuditAction("booking.read.mine", AuditOperation.Read)]
     [ProducesResponseType<IReadOnlyList<BookingListItem>>(
         StatusCodes.Status200OK,
         "application/json")]
@@ -49,6 +52,12 @@ public sealed class BookingsController(
             userSubject,
             cancellationToken);
 
+        auditContext.Capture(new
+        {
+            OwnershipScope = "current-user",
+            ReturnedRecordCount = bookings.Count,
+        });
+
         return Ok(bookings);
     }
 
@@ -56,6 +65,7 @@ public sealed class BookingsController(
     /// Derives the owner from JWT sub and asks BookingService to create a row.
     /// </summary>
     [HttpPost]
+    [AuditAction("booking.create", AuditOperation.Create)]
     [Consumes("application/json")]
     [ProducesResponseType<CreateBookingResponse>(
         StatusCodes.Status201Created,

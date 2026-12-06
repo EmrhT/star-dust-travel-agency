@@ -8,7 +8,7 @@ namespace StarDustTravelAgency.Api.Persistence.Configurations;
 
 /// <summary>
 /// Stores audit identity and text payloads with only a primary-key index.
-/// AuditEvent has no business foreign keys; later RBAC controls table access.
+/// AuditEvent has no business foreign keys; RBAC grants control table access.
 /// </summary>
 public sealed class AuditEventConfiguration
     : IEntityTypeConfiguration<AuditEvent>

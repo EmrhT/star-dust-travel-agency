@@ -5,7 +5,7 @@ namespace StarDustTravelAgency.Api.Auditing;
 /// <summary>
 /// Preserves a completed operation's identity, action, and approved context.
 /// AuditEventConfiguration maps it without business-table foreign keys.
-/// The planned action filter will commit it with the business operation.
+/// TransactionalAuditFilter commits it with the business operation.
 /// </summary>
 public sealed class AuditEvent
 {

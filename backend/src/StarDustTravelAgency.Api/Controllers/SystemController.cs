@@ -1,9 +1,10 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Npgsql;
+using StarDustTravelAgency.Api.Auditing;
 
 // Exposes API connectivity status after verifying PostgreSQL with Npgsql.
-// The React system client consumes the JSON response from this controller.
+// AuditContext records the result before the filter commits and releases JSON.
 namespace StarDustTravelAgency.Api.Controllers;
 
 /// <summary>
@@ -14,12 +15,14 @@ namespace StarDustTravelAgency.Api.Controllers;
 [ApiController]
 [Route("api/system")]
 public sealed class SystemController(
-    NpgsqlDataSource dataSource) : ControllerBase
+    NpgsqlDataSource dataSource,
+    AuditContext auditContext) : ControllerBase
 {
     /// <summary>
     /// Queries PostgreSQL before returning data to frontend getSystemStatus.
     /// </summary>
     [HttpGet("status")]
+    [AuditAction("system.read.status", AuditOperation.Read)]
     [ProducesResponseType<SystemStatusResponse>(
         StatusCodes.Status200OK,
         "application/json")]
@@ -34,6 +37,8 @@ public sealed class SystemController(
     {
         await using var command = dataSource.CreateCommand("SELECT 1");
         await command.ExecuteScalarAsync(cancellationToken);
+
+        auditContext.Capture(new { Database = "connected" });
 
         return Ok(new SystemStatusResponse(
             "Star Dust Travel Agency API",

@@ -2,21 +2,28 @@
 
 ## Status and scope
 
-This is an approved extension to the completed learning project. Steps 1 and 2
-define the contract, options, EF Core model, and an unapplied migration. No
-requests are audited yet. Step 3's roles and schema grants are provisioned and
-verified in the running stack. The audit table migration remains pending.
-Transactional request enforcement belongs to a later slice.
+This is an approved extension to the completed learning project. The audit
+schema, table migration, and roles have been applied and verified in the local
+stack. Transactional request enforcement is implemented and tested against an
+isolated PostgreSQL 18 database. Rebuild the backend image to deploy the code.
 
 PostgreSQL is the audit destination. The existing application database contains
 an `audit` schema with one table per application: `audit.star_dust_events` for
 Star Dust. There is no Elasticsearch publisher, outbox, or separate database.
 
-The earlier `authenticated-action-audit-gate-flow.drawio` describes a superseded
-Elasticsearch proposal. It is not the runtime design for this extension. Its
-replacement belongs to the later documentation and diagram slice.
+The current method-level runtime flow is in
+[booking audit sequence][booking-audit].
+Its four UML sequence pages cover the transaction boundary, business save,
+detail capture, and audit commit/rollback, with parameters and return values.
+Lifelines, call/return arrows, interaction references, and an `alt` fragment
+show the runtime flow without full-width explanatory banners. The earlier
+`authenticated-action-audit-gate-flow.drawio` is a historical Elasticsearch
+proposal, not the runtime design for this extension.
 
-## Contract when enforcement is implemented
+[booking-audit]:
+  ../diagrams/booking-creation-transactional-audit-sequence.drawio
+
+## Enforced contract
 
 - Successful writes and their audit entries share one connection and one
   PostgreSQL transaction. Both commit, or both roll back.
@@ -33,9 +40,9 @@ replacement belongs to the later documentation and diagram slice.
 - Once committed, audit events are not updated by application code.
 - Retention administration is separate from application permissions.
 
-The later global action filter will open the transaction before controller
-execution and commit after the business service and audit insert succeed.
-Existing service `SaveChangesAsync()` calls must join that transaction. A
+The global TransactionalAuditFilter opens the transaction before controller
+execution and commits after the business service and audit insert succeed.
+Existing service `SaveChangesAsync()` calls join that transaction. A
 successful action result means a 2xx business response; unsuccessful results
 and exceptions roll back. Serialization or transport failures after commit
 cannot undo the committed operation or its audit evidence.
@@ -56,7 +63,7 @@ No separate connection may be used for transactional business writes.
 
 Week generation is an audited operation even when zero journeys are created.
 Anonymous health checks, Swagger, frontend assets, and EF seeding are excluded.
-A later coverage test must flag new protected actions without audit metadata.
+AuditCoverageTests flags controller actions without explicit audit metadata.
 Browser cache hits do not call the API; each actual successful API read is
 audited, including automatic refetches.
 
@@ -77,12 +84,11 @@ audited, including automatic refetches.
 Only the primary-key index is created. There are no secondary or payload
 indexes, database-generated values, or business foreign keys. Supplying values
 in the application avoids generated-value reads during audit inserts, which
-supports the planned INSERT-only runtime permissions. Real permission tests
-remain necessary in the RBAC slice.
+supports the INSERT-only runtime permissions verified in the RBAC slice.
 
 `details` is text rather than jsonb: PostgreSQL need not parse and normalize
-each payload for JSON queries that we do not need. The later audit writer must
-serialize JSON with System.Text.Json. Raw SQL inserts are not guaranteed to
+each payload for JSON queries that we do not need. AuditContext serializes
+JSON with System.Text.Json. Raw SQL inserts are not guaranteed to
 contain valid JSON by this model. No partitioning is introduced initially.
 
 ## Allowed business details
@@ -105,18 +111,50 @@ Store UTC; presentation may use the project's UTC+3 convention.
 ## Configuration and deployment boundary
 
 `AuditOptions` binds to `Audit:Enabled` in `appsettings.json`. Options default
-to false and the checked-in value remains false while enforcement is pending.
-Setting it to true in this slice does not activate logging: only the options
-binding exists. The later filter will sample the flag once per request.
+to false if configuration is absent; the checked-in value is now true because
+the table migration is applied and enforcement is implemented. The filter uses
+IOptionsSnapshot and samples the flag once per request.
 
-After enforcement is implemented:
+Configuration behavior:
 
 - true requires audit persistence for successful covered operations;
 - false intentionally disables auditing and its atomic-audit guarantee;
 - database schema provisioning remains an explicit migration operation.
 
-Configuration is not a user-controlled request parameter. Changes in a running
-container may require a restart depending on how configuration is provided.
+Configuration is not a user-controlled request parameter. appsettings.json is
+copied into the image at build time, so source edits require rebuilding the
+backend. An environment override `Audit__Enabled=false` also works when added
+to deployment configuration, then the container must be recreated.
+
+## Runtime components and transaction lifetime
+
+- Program registers TransactionalAuditFilter globally and AuditContext as a
+  scoped service, shared by the filter, controller, and BookingService.
+- AuditActionAttribute declares the stable business name and operation on
+  every controller action. Missing metadata fails before action execution.
+- The filter requires validated subject and issuer claims, then begins the
+  ApplicationDbContext transaction. Missing identity claims forbid execution.
+- Controllers capture query scope and counts. BookingService resolves route
+  context while reading the Journey, then captures only approved fields.
+- AuditContext.Capture is a no-op when the filter is disabled. When enabled,
+  it serializes selected details and optional resource ID for the audit row.
+- Non-2xx action results or action exceptions roll back without an audit row.
+  ApiController model-validation short circuits and authorization failures
+  also leave no completed-operation record.
+- Successful actions must supply details and return a status-code result.
+  Missing context fails closed and rolls back any service SaveChanges calls.
+- The filter saves AuditEvent and commits before MVC executes its result.
+  Serialization and network delivery follow the database transaction.
+
+The first implementation supports existing materialized JSON responses. It
+does not support streaming, file responses, or actions that directly write the
+HTTP response. Keep database transactions free of remote network calls. The
+filter is an API request boundary; background jobs invoking services directly
+do not automatically acquire it and must define auditing if introduced later.
+
+Audit persistence exceptions are logged through ILogger and propagated to the
+existing global exception handler, which returns HTTP 500 ProblemDetails. No
+new HTTP response DTO or generated TypeScript client change is required.
 
 ## Access separation
 
@@ -137,19 +175,40 @@ privileges explicitly when provisioning; schema naming is not access control.
 Audit reviewers do not get mutation rights. A separate retention role can be
 introduced when an approved retention policy needs it.
 
-## Migration review and remaining work
+## Applied migration and verification
 
-The new migration should create only the audit schema and its application
-table, including the primary key. It must not rewrite existing business data.
+The migration creates only the audit schema and its application table,
+including the primary key. It does not rewrite existing business data.
 Generated migration: `20261203204007_AddApplicationAudit`. Its forward SQL was
 inspected offline: it creates the schema and table, then records EF migration
-history. It has not been applied; model tests do not prove database RBAC or
-transactional request enforcement, which remain later checkpoints.
-Applying it does not grant the final role permissions or enable logging.
+history. Its application was verified in the running database: the owner is
+star_dust_migrator and the only index is PK_star_dust_events. Default grants
+give runtime INSERT only, reviewer SELECT only, and developer no audit access.
 Its rollback drops the audit table and therefore destroys its records; use
 rollback only before collecting real audit evidence or after an approved
 backup/retention decision. Never use a blanket DROP SCHEMA CASCADE.
 
-Next slices: provision roles, implement the shared transaction filter and
-allowlisted context collection, verify PostgreSQL rollback and permissions,
-measure concurrency overhead, and replace the superseded draw.io proposal.
+Run ordinary backend tests with the existing dotnet test command. Real
+transaction checks are opt-in because they need Docker and PostgreSQL:
+
+```bash
+sh scripts/test-audit-postgres.sh
+```
+
+The runner builds the backend tests, exports migration SQL offline, creates a
+disposable PostgreSQL 18 container bound to a random loopback port, provisions
+the actual roles, applies the audit migration as its owner, and exercises HTTP
+requests using the restricted runtime login. It never connects to the Compose
+database and removes its container and generated SQL at exit. Test-only auth
+and failure controllers live only in the test assembly, not the application.
+
+The ten PostgreSQL cases verify successful writes and reads, failed audit
+insertion rolling back a saved booking, withheld read responses, rejected
+operations, disabled auditing, zero-change generation, health exclusions,
+missing metadata/details, and rollback after an action rejection or exception.
+Assertions use fresh administrator connections outside the request transaction.
+Private contact details and notes are checked to be absent from audit payloads.
+
+Next checkpoints: verify real browser audit rows after deployment and measure
+concurrency overhead. The transactional booking sequence now documents the
+implemented flow instead of the earlier Elasticsearch proposal.

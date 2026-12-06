@@ -1,5 +1,5 @@
 // Names business operations persisted by AuditEventConfiguration as strings.
-// Endpoint audit metadata will select these independently of HTTP verbs.
+// Endpoint audit metadata selects these independently of HTTP verbs.
 namespace StarDustTravelAgency.Api.Auditing;
 
 /// <summary>

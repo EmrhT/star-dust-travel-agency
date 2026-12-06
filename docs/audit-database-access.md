@@ -2,8 +2,9 @@
 
 This is step 3 of `audit-logging-design.md`, for the existing migrated Star Dust
 database. Run commands from the repository root. Nothing is provisioned
-automatically at application startup. The audit migration remains unapplied
-until the explicit step 6 command; auditing remains disabled.
+automatically at application startup. Steps 1 through 6 have been completed
+and verified locally. They remain below for reproducible setup. The new audit
+filter is enabled in source and needs a backend image rebuild to deploy.
 
 ## Roles and ownership
 
@@ -166,7 +167,7 @@ docker compose exec -T frontend \
 
 Expect `Healthy`. Then check the existing journey/booking screens. The audit
 table is not queried by current code, so its pending migration does not block
-this runtime change. Auditing is still not enforced in this slice.
+this runtime change. Apply step 6 before deploying the new enabled audit filter.
 
 ## 6. Apply the migration under its owner
 
@@ -215,12 +216,34 @@ grants give runtime INSERT and reviewer SELECT on the new audit table.
 After success, rerun step 4's inspection script. The audit-table flag should be
 true, and its permission matrix should match the documented roles. There is
 no need to rerun provisioning just to apply the default grants. No backend
-restart is needed for this table-only change. The next code slice adds the
-transaction filter; until then, the new table should remain empty.
+restart is needed for this table-only change. The transaction filter is a
+separate code change that now exists in source. Until that code is deployed,
+the new table should remain empty.
 
 Keep bootstrap credentials for recovery and future provisioning. Do not demote
 or delete the initialization role, change Keycloak credentials, or delete the
 PostgreSQL volume as part of this setup.
+
+## 7. Deploy the transactional filter
+
+After step 6 is verified, rebuild and start the backend with the new code:
+
+```bash
+docker compose up -d --build --wait backend
+```
+
+If other services are stopped, restore them before browser checks:
+
+```bash
+docker compose up -d --wait keycloak frontend
+```
+
+The checked-in Audit.Enabled value is true. View journeys and owned bookings
+in the browser, then optionally create a booking. Successful operations should
+now insert rows in audit.star_dust_events. Audit reviewers or an administrator
+can inspect those rows; the application runtime cannot read its own audit log.
+Anonymous readiness/liveness probes do not create audit records. No additional
+migration or reference-data seeding is required for this code deployment.
 
 ## Verification performed during development
 
@@ -237,7 +260,7 @@ The running local stack has since been inspected using read-only checks:
 all services are healthy, table ownership and schema permissions match the
 plan, both login passwords are set, and backend readiness opened a connection
 as `star_dust_runtime`. The four previous migrations are applied; the audit
-migration is still pending at the handoff for step 6. Password setup was
+migration was then verified applied under its expected owner. Password setup was
 checked without displaying stored password hashes or plaintext secrets.
 
 ## PostgreSQL references

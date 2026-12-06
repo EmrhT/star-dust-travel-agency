@@ -1,10 +1,10 @@
 // Declares the audit switch bound from appsettings.json by Program.
-// The later audit filter will sample it once per business request.
+// TransactionalAuditFilter samples it once per business request.
 namespace StarDustTravelAgency.Api.Auditing;
 
 /// <summary>
-/// Holds configuration for the planned transactional audit boundary.
-/// Program binds this section; persistence alone does not enforce auditing.
+/// Holds configuration for TransactionalAuditFilter's transaction boundary.
+/// Program binds this section; disabled requests bypass audit persistence.
 /// </summary>
 public sealed class AuditOptions
 {

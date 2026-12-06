@@ -20,14 +20,24 @@ the business database but lives in a separately protected `audit` schema.
   - [x] Prepare provisioning/inspection SQL and separate runtime configuration.
   - [x] Verify role grants and repeatability in isolated PostgreSQL 18.
   - [x] Execute provisioning, set passwords, and verify effective access.
-- [ ] Apply the reviewed migration explicitly through the .NET CLI.
+- [x] Apply the reviewed migration explicitly through the .NET CLI.
   - [x] Verify the live runtime login and prepare the migration-owner command.
-- [ ] Add shared transaction enforcement and allowlisted audit details.
+- [x] Add shared transaction enforcement and allowlisted audit details.
 - [ ] Verify actual PostgreSQL atomicity, coverage, and RBAC permissions.
-- [ ] Measure overhead and replace the earlier Elasticsearch draw.io proposal.
+  - [x] Verify live schema, owner, primary-key-only index, and effective grants.
+  - [x] Test HTTP commits, rollback, identity, and exclusions in PostgreSQL 18.
+  - [ ] Verify audit rows from the rebuilt application's real browser requests.
+- [x] Document booking/audit commit and rollback in a method-level draw.io flow.
+- [ ] Measure concurrency overhead.
 
-Current scope adds no runtime logging. `Audit.Enabled` remains false until
-enforcement is implemented. An audit schema alone does not enforce RBAC.
+Transactional auditing is implemented and `Audit.Enabled` is now true in source.
+Rebuild the backend image to deploy it; no additional migration is required.
+The current flow is in
+[booking audit sequence][booking-audit].
+The earlier Elasticsearch diagram is retained only as a superseded proposal.
+
+[booking-audit]:
+  ../diagrams/booking-creation-transactional-audit-sequence.drawio
 
 ## Original learning scope
 

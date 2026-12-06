@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using StarDustTravelAgency.Api.Auditing;
 using StarDustTravelAgency.Api.Controllers;
 using StarDustTravelAgency.Api.Persistence;
 using StarDustTravelAgency.Api.Services.Bookings;
@@ -77,8 +78,10 @@ public sealed class BookingsControllerTests
         params Claim[] claims)
     {
         var identity = new ClaimsIdentity(claims, "test");
+        var auditContext = new AuditContext();
 
-        return new BookingsController(new BookingService(context))
+        return new BookingsController(
+            new BookingService(context, auditContext), auditContext)
         {
             ControllerContext = new ControllerContext
             {

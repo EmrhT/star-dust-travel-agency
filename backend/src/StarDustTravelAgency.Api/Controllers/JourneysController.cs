@@ -1,11 +1,12 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using StarDustTravelAgency.Api.Auditing;
 using StarDustTravelAgency.Api.Security;
 using StarDustTravelAgency.Api.Services.Journeys;
 
 // Exposes manual one-week journey generation through the REST API.
-// It validates input and delegates persistence to JourneyGenerationService.
+// Journey services share the transaction; AuditContext holds safe details.
 namespace StarDustTravelAgency.Api.Controllers;
 
 /// <summary>
@@ -18,12 +19,14 @@ namespace StarDustTravelAgency.Api.Controllers;
 [Route("api/journeys")]
 public sealed class JourneysController(
     JourneyGenerationService generationService,
-    JourneyQueryService queryService) : ControllerBase
+    JourneyQueryService queryService,
+    AuditContext auditContext) : ControllerBase
 {
     /// <summary>
     /// Returns JourneyQueryService results for one Monday-based week.
     /// </summary>
     [HttpGet]
+    [AuditAction("journey.read.week", AuditOperation.Read)]
     [ProducesResponseType<IReadOnlyList<JourneyListItem>>(
         StatusCodes.Status200OK,
         "application/json")]
@@ -49,6 +52,12 @@ public sealed class JourneysController(
             weekStarting,
             cancellationToken);
 
+        auditContext.Capture(new
+        {
+            WeekStarting = weekStarting,
+            ReturnedRecordCount = journeys.Count,
+        });
+
         return Ok(journeys);
     }
 
@@ -58,6 +67,7 @@ public sealed class JourneysController(
     [Authorize(
         Policy = ApplicationAuthorization.JourneyOperatorPolicy)]
     [HttpPost("generate-week")]
+    [AuditAction("journey.generate.week", AuditOperation.Create)]
     [Consumes("application/json")]
     [ProducesResponseType<GenerateJourneyWeekResponse>(
         StatusCodes.Status200OK,
@@ -86,6 +96,13 @@ public sealed class JourneysController(
         var result = await generationService.GenerateWeekAsync(
             request.WeekStarting,
             cancellationToken);
+
+        auditContext.Capture(new
+        {
+            request.WeekStarting,
+            result.Created,
+            result.AlreadyExisted,
+        });
 
         return Ok(new GenerateJourneyWeekResponse(
             request.WeekStarting,
