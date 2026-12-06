@@ -3,11 +3,11 @@
   host="app.diagrams.net"
   type="device">
   <diagram
-    id="page1"
-    name="1 - Successful booking + audit">
+    id="seq1"
+    name="1 - Transaction boundary">
     <mxGraphModel
-      dx="1400"
-      dy="900"
+      dx="2100"
+      dy="1000"
       grid="1"
       gridSize="10"
       guides="1"
@@ -17,324 +17,2244 @@
       fold="1"
       page="1"
       pageScale="1"
-      pageWidth="3660"
-      pageHeight="7370"
+      pageWidth="2100"
+      pageHeight="1713"
       math="0"
       shadow="0">
     <root>
       <mxCell id="0"/>
       <mxCell id="1" parent="0"/>
       <mxCell
+        id="c35"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="200"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="200"
+            y="1683"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c36"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="1683"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c37"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="1683"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c38"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="1683"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c39"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1880"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1880"
+            y="1683"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+
+      <mxCell
         id="c1"
-        value="BOOKING CREATION + TRANSACTIONAL AUDIT"
-        style="text;fontSize=26;fontStyle=1;"
+        value="POST /api/bookings — UML sequence"
+        style="text;align=left;fontSize=25;fontStyle=1;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="24"
-          y="18"
-          width="3550"
-          height="50"
+          x="30"
+          y="20"
+          width="2040"
+          height="45"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c2"
-        value="POST /api/bookings | Audit:Enabled = true | authenticated,
-          authorized user&#xa;Detailed current-code sequence: booking and
-          successful-action audit commit together."
-        style="text;whiteSpace=wrap;fontSize=17;"
+        value="Audit:Enabled = true; authenticated and authorized
+          request.&#xa;ct: CancellationToken. Solid = call; dashed = return.
+          ref = detailed interaction on another page."
+        style="text;whiteSpace=wrap;align=left;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="24"
-          y="78"
-          width="3550"
+          x="30"
+          y="72"
+          width="2040"
+          height="60"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c3"
+        value="Browser / HTTP caller"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="30"
+          y="155"
+          width="340"
           height="80"
           as="geometry"/>
       </mxCell>
       <mxCell
-        id="c105"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="200"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="200"
-            y="7330"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c106"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="660"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="660"
-            y="7330"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c107"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1120"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="1120"
-            y="7330"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c108"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1580"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="1580"
-            y="7330"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c109"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2040"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2040"
-            y="7330"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c110"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2500"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2500"
-            y="7330"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c111"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="7330"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c112"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="3420"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="3420"
-            y="7330"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c3"
-        value="HTTP caller&#xa;Browser / API client"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="10"
-          y="190"
-          width="380"
-          height="110"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
         id="c4"
-        value="ASP.NET Core runtime&#xa;Program.cs&#xa;MVC + exception handler"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
+        value="ASP.NET Core MVC&#xa;Program.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="470"
-          y="190"
-          width="380"
-          height="110"
+          x="450"
+          y="155"
+          width="340"
+          height="80"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c5"
-        value="TransactionalAuditFilter&#xa;Auditing/&#xa;
-          TransactionalAuditFilter.cs"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
+        value="TransactionalAuditFilter&#xa;
+          Auditing/TransactionalAuditFilter.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="930"
-          y="190"
-          width="380"
-          height="110"
+          x="870"
+          y="155"
+          width="340"
+          height="80"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c6"
-        value="BookingsController&#xa;Controllers/&#xa;BookingsController.cs"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
+        value="ApplicationDbContext / EF
+          Core&#xa;Persistence/ApplicationDbContext.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="1390"
-          y="190"
-          width="380"
-          height="110"
+          x="1290"
+          y="155"
+          width="340"
+          height="80"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c7"
-        value="BookingService&#xa;Services/Bookings/&#xa;BookingService.cs"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
+        value="PostgreSQL&#xa;public + audit schemas"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="1850"
-          y="190"
-          width="380"
-          height="110"
+          x="1710"
+          y="155"
+          width="340"
+          height="80"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c8"
-        value="AuditContext&#xa;Auditing/AuditContext.cs&#xa;Request-scoped"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
+        value="1. POST /api/bookings&#xa;Bearer token + CreateBookingRequest"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="2310"
-          y="190"
-          width="380"
+          x="214"
+          y="260"
+          width="392"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c9"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="200"
+            y="352"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="352"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c10"
+        value="2. OnActionExecutionAsync(&#xa;executing:
+          ActionExecutingContext,&#xa;next: ActionExecutionDelegate): Task"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="634"
+          y="378"
+          width="392"
+          height="105"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c11"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="495"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="495"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c12"
+        value="Read verified sub / iss and
+          AuditAction.&#xa;AuditContext.Enabled = true."
+        style="shape=note;whiteSpace=wrap;spacingRight=24;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1070"
+          y="521"
+          width="300"
+          height="90"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c13"
+        value="3. Database.BeginTransactionAsync(ct)&#xa;:
+          Task&lt;IDbContextTransaction&gt;"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1054"
+          y="615"
+          width="392"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c14"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="707"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="707"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c15"
+        value="4. BEGIN"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1474"
+          y="733"
+          width="392"
+          height="40"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c16"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="785"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1880"
+            y="785"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c17"
+        value="5. Transaction opened"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1474"
+          y="811"
+          width="392"
+          height="40"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c18"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1880"
+            y="863"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="863"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c19"
+        value="6. transaction: IDbContextTransaction"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1054"
+          y="889"
+          width="392"
+          height="50"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c20"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="951"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="951"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c21"
+        value="7. next(): Task&lt;ActionExecutedContext&gt;"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="634"
+          y="977"
+          width="392"
+          height="65"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c22"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="1054"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="1054"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c23"
+        value=""
+        style="fillColor=#ffffff;strokeWidth=2;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="570"
+          y="1080"
+          width="940"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c24"
+        value="ref"
+        style="fontStyle=1;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="570"
+          y="1080"
+          width="55"
+          height="28"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c25"
+        value="Booking creation — pages 2 and 3"
+        style="text;whiteSpace=wrap;align=center;fontSize=18;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="635"
+          y="1098"
+          width="810"
+          height="45"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c26"
+        value="8. ActionExecutedContext&#xa;Result =
+          ObjectResult(201)&#xa;Exception = null; Canceled = false"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="634"
+          y="1192"
+          width="392"
+          height="90"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c27"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="1294"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="1294"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c28"
+        value=""
+        style="fillColor=#ffffff;strokeWidth=2;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="990"
+          y="1320"
+          width="940"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c29"
+        value="ref"
+        style="fontStyle=1;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="990"
+          y="1320"
+          width="55"
+          height="28"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c30"
+        value="Audit INSERT + COMMIT / rollback — page 4"
+        style="text;whiteSpace=wrap;align=center;fontSize=18;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1055"
+          y="1338"
+          width="810"
+          height="45"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c31"
+        value="9. Task completes after successful commit"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="634"
+          y="1432"
+          width="392"
+          height="60"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c32"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="1504"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="1504"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c33"
+        value="10. HTTP 201 application/json&#xa;CreateBookingResponse"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="214"
+          y="1530"
+          width="392"
+          height="75"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c34"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="1617"
+            as="sourcePoint"/>
+          <mxPoint
+            x="200"
+            y="1617"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+    </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram
+    id="seq2"
+    name="2 - Business save">
+    <mxGraphModel
+      dx="2100"
+      dy="1000"
+      grid="1"
+      gridSize="10"
+      guides="1"
+      tooltips="1"
+      connect="1"
+      arrows="1"
+      fold="1"
+      page="1"
+      pageScale="1"
+      pageWidth="2100"
+      pageHeight="2572"
+      math="0"
+      shadow="0">
+    <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell
+        id="c46"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="200"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="200"
+            y="2542"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c47"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="2542"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c48"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="2542"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c49"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="2542"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c50"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1880"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1880"
+            y="2542"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+
+      <mxCell
+        id="c1"
+        value="Booking creation — controller and service"
+        style="text;align=left;fontSize=25;fontStyle=1;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="30"
+          y="20"
+          width="2040"
+          height="45"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c2"
+        value="Continues inside next() from page 1. All database commands
+          share the filter's open transaction.&#xa;Request fields: JourneyId:
+          Guid; NumberOfTravelers: int; ContactEmail: string; SpecialRequests:
+          string?."
+        style="text;whiteSpace=wrap;align=left;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="30"
+          y="72"
+          width="2040"
+          height="60"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c3"
+        value="ASP.NET Core MVC&#xa;Program.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="30"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c4"
+        value="BookingsController&#xa;Controllers/BookingsController.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="450"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c5"
+        value="BookingService&#xa;Services/Bookings/BookingService.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="870"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c6"
+        value="ApplicationDbContext / EF
+          Core&#xa;Persistence/ApplicationDbContext.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1290"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c7"
+        value="PostgreSQL&#xa;public schema"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1710"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c8"
+        value="1. Create(request: CreateBookingRequest,&#xa;cancellationToken:
+          CancellationToken)&#xa;:
+          Task&lt;ActionResult&lt;CreateBookingResponse&gt;&gt;"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="214"
+          y="260"
+          width="392"
           height="110"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c9"
-        value="ApplicationDbContext&#xa;
-          Persistence/ApplicationDbContext.cs&#xa;EF
-          Core / Npgsql / transaction"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
-        vertex="1"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
         parent="1">
         <mxGeometry
-          x="2770"
-          y="190"
-          width="380"
-          height="110"
-          as="geometry"/>
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="200"
+            y="382"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="382"
+            as="targetPoint"/>
+        </mxGeometry>
       </mxCell>
       <mxCell
         id="c10"
-        value="PostgreSQL&#xa;Same application database&#xa;public + audit
-          schemas"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
+        value="Owner comes from verified sub.&#xa;Trim email / optional notes."
+        style="shape=note;whiteSpace=wrap;spacingRight=24;fontSize=16;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="3230"
-          y="190"
-          width="380"
-          height="110"
+          x="650"
+          y="408"
+          width="300"
+          height="90"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c11"
-        value="Reading key: solid = call / SQL command; dashed = awaited
-          return / completion.&#xa;Signatures show declared async return
-          types; return arrows show awaited values.&#xa;ct means
-          cancellationToken: CancellationToken, from
-          HttpContext.RequestAborted.&#xa;SQL is schematic; all commands use
-          the same request transaction."
-        style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;fontSize=16;"
+        value="2. CreateAsync(userSubject: string,&#xa;journeyId: Guid,
+          numberOfTravelers: int,&#xa;contactEmail: string, specialRequests:
+          string?,&#xa;cancellationToken: CancellationToken)&#xa;:
+          Task&lt;BookingCreationResult&gt;"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="24"
-          y="330"
-          width="3550"
-          height="125"
+          x="634"
+          y="502"
+          width="392"
+          height="155"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c12"
-        value="1. POST /api/bookings&#xa;Authorization: Bearer &lt;access
-          token&gt;&#xa;JSON: { journeyId,
-          numberOfTravelers,&#xa;contactEmail, specialRequests }"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="669"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="669"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c13"
+        value="3.
+          Journeys.AsNoTracking().Where(...)&#xa;
+          .Select(...).SingleOrDefaultAsync(ct)&#xa;:
+          Task&lt;anonymous projection?&gt;"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="216"
-          y="500"
-          width="428"
-          height="96"
+          x="1054"
+          y="695"
+          width="392"
+          height="105"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c14"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="812"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="812"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c15"
+        value="4. SELECT journey + related route,&#xa;station and ship;
+          parameter: journeyId"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1474"
+          y="838"
+          width="392"
+          height="75"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c16"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="925"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1880"
+            y="925"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c17"
+        value="5. Journey row / null"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1474"
+          y="951"
+          width="392"
+          height="45"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c18"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1880"
+            y="1008"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="1008"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c19"
+        value="6. projection: Status, LaunchStation,&#xa;Destination,
+          Direction, DepartureAtUtc,&#xa;ArrivalAtUtc, Spaceship"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1054"
+          y="1034"
+          width="392"
+          height="100"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c20"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="1146"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="1146"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c21"
+        value="Require a scheduled journey.&#xa;Missing -&gt; 404; unavailable
+          -&gt; 409."
+        style="shape=note;whiteSpace=wrap;spacingRight=24;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1070"
+          y="1172"
+          width="300"
+          height="90"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c22"
+        value="7. Bookings.AsNoTracking().AnyAsync(&#xa;b =&gt; b.UserSubject
+          == userSubject&#xa;&amp;&amp; b.JourneyId == journeyId, ct)&#xa;:
+          Task&lt;bool&gt;"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1054"
+          y="1266"
+          width="392"
+          height="125"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c23"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="1403"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="1403"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c24"
+        value="8. SELECT EXISTS&#xa;parameters: userSubject, journeyId"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1474"
+          y="1429"
+          width="392"
+          height="75"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c25"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="1516"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1880"
+            y="1516"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c26"
+        value="9. false"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1474"
+          y="1542"
+          width="392"
+          height="40"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c27"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1880"
+            y="1594"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="1594"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c28"
+        value="10. alreadyExists: bool = false"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1054"
+          y="1620"
+          width="392"
+          height="50"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c29"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="1682"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="1682"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c30"
+        value="11. Bookings.Add(booking: Booking)&#xa;:
+          EntityEntry&lt;Booking&gt;"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1054"
+          y="1708"
+          width="392"
+          height="75"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c31"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="1795"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="1795"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c32"
+        value="12. EntityEntry&lt;Booking&gt; (Added)"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1054"
+          y="1821"
+          width="392"
+          height="50"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c33"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="1883"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="1883"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c34"
+        value="13. SaveChangesAsync(ct): Task&lt;int&gt;"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1054"
+          y="1909"
+          width="392"
+          height="60"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c35"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="1981"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="1981"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c36"
+        value="14. INSERT INTO public.bookings (...)&#xa;parameterized Booking
+          fields"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1474"
+          y="2007"
+          width="392"
+          height="75"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c37"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="2094"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1880"
+            y="2094"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c38"
+        value="15. INSERT acknowledged"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1474"
+          y="2120"
+          width="392"
+          height="45"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c39"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1880"
+            y="2177"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="2177"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c40"
+        value="16. int = 1 state entry saved"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1054"
+          y="2203"
+          width="392"
+          height="55"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c41"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="2270"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="2270"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c42"
+        value="Booking is NOT committed.&#xa;The outer transaction is still
+          open."
+        style="shape=note;whiteSpace=wrap;spacingRight=24;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1070"
+          y="2296"
+          width="300"
+          height="90"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c43"
+        value=""
+        style="fillColor=#ffffff;strokeWidth=2;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="570"
+          y="2390"
+          width="520"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c44"
+        value="ref"
+        style="fontStyle=1;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="570"
+          y="2390"
+          width="55"
+          height="28"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c45"
+        value="Capture details + return result — page 3"
+        style="text;whiteSpace=wrap;align=center;fontSize=18;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="635"
+          y="2408"
+          width="390"
+          height="45"
+          as="geometry"/>
+      </mxCell>
+    </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram
+    id="seq3"
+    name="3 - Capture and return">
+    <mxGraphModel
+      dx="2100"
+      dy="1000"
+      grid="1"
+      gridSize="10"
+      guides="1"
+      tooltips="1"
+      connect="1"
+      arrows="1"
+      fold="1"
+      page="1"
+      pageScale="1"
+      pageWidth="2100"
+      pageHeight="1843"
+      math="0"
+      shadow="0">
+    <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell
+        id="c31"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="200"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="200"
+            y="1813"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c32"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="1813"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c33"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="1813"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c34"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="1813"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c35"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1880"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1880"
+            y="1813"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+
+      <mxCell
+        id="c1"
+        value="Capture audit details; prepare the MVC result"
+        style="text;align=left;fontSize=25;fontStyle=1;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="30"
+          y="20"
+          width="2040"
+          height="45"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c2"
+        value="Continues after the booking INSERT on page 2. No COMMIT occurs
+          on this page.&#xa;CreateBookingResponse fields: Id, JourneyId,
+          NumberOfTravelers, ContactEmail, SpecialRequests, BookedAtUtc."
+        style="text;whiteSpace=wrap;align=left;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="30"
+          y="72"
+          width="2040"
+          height="60"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c3"
+        value="BookingService&#xa;Services/Bookings/BookingService.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="30"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c4"
+        value="AuditContext&#xa;Auditing/AuditContext.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="450"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c5"
+        value="JsonSerializer&#xa;System.Text.Json"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="870"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c6"
+        value="BookingsController&#xa;Controllers/BookingsController.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1290"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c7"
+        value="ASP.NET Core MVC&#xa;Program.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1710"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c8"
+        value="1. Capture(details: object,&#xa;resourceId: string? =
+          booking.Id.ToString())&#xa;: void"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="214"
+          y="260"
+          width="392"
+          height="100"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c9"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="200"
+            y="372"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="372"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c10"
+        value="details: journeyId, numberOfTravelers,&#xa;launchStation,
+          destination, direction,&#xa;departureAtUtc, arrivalAtUtc, spaceship."
+        style="shape=note;whiteSpace=wrap;spacingRight=24;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="650"
+          y="398"
+          width="300"
+          height="120"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c11"
+        value="2. Serialize(details,&#xa;JsonSerializerOptions.Web): string"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="634"
+          y="522"
+          width="392"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c12"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="614"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="614"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c13"
+        value="3. detailsJson: string"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="634"
+          y="640"
+          width="392"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c14"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="732"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="732"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c15"
+        value="4. void completion"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="214"
+          y="758"
+          width="392"
+          height="45"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c16"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="815"
+            as="sourcePoint"/>
+          <mxPoint
+            x="200"
+            y="815"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c17"
+        value="No database write here.&#xa;Email and notes are excluded."
+        style="shape=note;whiteSpace=wrap;spacingRight=24;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="650"
+          y="841"
+          width="300"
+          height="90"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c18"
+        value="5. BookingCreationResult(&#xa;Outcome = Created, Booking =
+          booking)"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="214"
+          y="935"
+          width="1232"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c19"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="200"
+            y="1027"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="1027"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c20"
+        value="6. ToActionResult(result: BookingCreationResult)&#xa;:
+          ActionResult&lt;CreateBookingResponse&gt;"
+        style="text;whiteSpace=wrap;align=left;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1565"
+          y="1053"
+          width="290"
+          height="102"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c21"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="1068"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="1148"
+            as="targetPoint"/>
+          <Array
+            as="points">
+            <mxPoint
+              x="1540"
+              y="1068"/>
+            <mxPoint
+              x="1540"
+              y="1148"/>
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c22"
+        value="7. ToResponse(booking: Booking)&#xa;: CreateBookingResponse"
+        style="text;whiteSpace=wrap;align=left;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1565"
+          y="1183"
+          width="290"
+          height="92"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c23"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="1198"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="1268"
+            as="targetPoint"/>
+          <Array
+            as="points">
+            <mxPoint
+              x="1540"
+              y="1198"/>
+            <mxPoint
+              x="1540"
+              y="1268"/>
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c24"
+        value="8. StatusCode(201, dto: object)&#xa;: ObjectResult"
+        style="text;whiteSpace=wrap;align=left;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1565"
+          y="1303"
+          width="290"
+          height="92"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c25"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="1318"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="1388"
+            as="targetPoint"/>
+          <Array
+            as="points">
+            <mxPoint
+              x="1540"
+              y="1318"/>
+            <mxPoint
+              x="1540"
+              y="1388"/>
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c26"
+        value="9. ActionResult&lt;CreateBookingResponse&gt;&#xa;wrapping
+          ObjectResult(201, dto)"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1474"
+          y="1423"
+          width="392"
+          height="90"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c27"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="1525"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1880"
+            y="1525"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c28"
+        value="Result prepared; JSON not sent.&#xa;Return to page 1."
+        style="shape=note;whiteSpace=wrap;spacingRight=24;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1490"
+          y="1551"
+          width="300"
+          height="90"
+          as="geometry"/>
+      </mxCell>
+    </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram
+    id="seq4"
+    name="4 - Audit commit or rollback">
+    <mxGraphModel
+      dx="1680"
+      dy="1000"
+      grid="1"
+      gridSize="10"
+      guides="1"
+      tooltips="1"
+      connect="1"
+      arrows="1"
+      fold="1"
+      page="1"
+      pageScale="1"
+      pageWidth="1680"
+      pageHeight="2864"
+      math="0"
+      shadow="0">
+    <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell
+        id="c56"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="200"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="200"
+            y="2834"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c57"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="2834"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c58"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="2834"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c59"
+        style="dashed=1;endArrow=none;strokeColor=#999999;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1460"
+            y="235"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="2834"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c16"
+        value=""
+        style="fillColor=none;strokeWidth=2;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="40"
+          y="801"
+          width="1600"
+          height="1859"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c1"
+        value="Audit persistence — UML alt fragment"
+        style="text;align=left;fontSize=25;fontStyle=1;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="30"
+          y="20"
+          width="1620"
+          height="45"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c2"
+        value="Continues after next() returns ObjectResult(201). Require 2xx,
+          audit details present and response not started.&#xa;ct:
+          CancellationToken. The audit row uses the SAME transaction as the
+          saved booking."
+        style="text;whiteSpace=wrap;align=left;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="30"
+          y="72"
+          width="1620"
+          height="60"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c3"
+        value="TransactionalAuditFilter&#xa;
+          Auditing/TransactionalAuditFilter.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="30"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c4"
+        value="ApplicationDbContext / transaction&#xa;EF Core / Npgsql"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="450"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c5"
+        value="PostgreSQL&#xa;audit.star_dust_events"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="870"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c6"
+        value="ASP.NET Core MVC&#xa;Program.cs"
+        style="whiteSpace=wrap;fontSize=18;fillColor=#dae8fc;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="1290"
+          y="155"
+          width="340"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c7"
+        value="1. AuditEvents.Add(event: AuditEvent)&#xa;:
+          EntityEntry&lt;AuditEvent&gt;"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="214"
+          y="260"
+          width="392"
+          height="80"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c8"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="200"
+            y="352"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="352"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c9"
+        value="2. EntityEntry&lt;AuditEvent&gt; (Added)"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="214"
+          y="378"
+          width="392"
+          height="55"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c10"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="445"
+            as="sourcePoint"/>
+          <mxPoint
+            x="200"
+            y="445"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c11"
+        value="Event: ID, time, verified sub / iss,&#xa;booking.create,
+          Create, booking ID,&#xa;TraceId and captured Details."
+        style="shape=note;whiteSpace=wrap;spacingRight=24;fontSize=16;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="230"
+          y="471"
+          width="300"
+          height="120"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c12"
+        value="3. SaveChangesAsync(ct): Task&lt;int&gt;"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="214"
+          y="595"
+          width="392"
+          height="65"
           as="geometry"/>
       </mxCell>
       <mxCell
@@ -347,49 +2267,29 @@
           as="geometry">
           <mxPoint
             x="200"
-            y="608"
+            y="672"
             as="sourcePoint"/>
           <mxPoint
-            x="660"
-            y="608"
+            x="620"
+            y="672"
             as="targetPoint"/>
         </mxGeometry>
       </mxCell>
       <mxCell
         id="c14"
-        value="ENTRY CONDITIONS (framework behavior,
-          Program.cs)&#xa;UseAuthentication() validates the JWT;
-          UseAuthorization() checks endpoint access.&#xa;MVC binds and
-          validates CreateBookingRequest; invalid model input can stop before
-          the audit filter.&#xa;The successful path below assumes a non-empty
-          journeyId, valid fields, a scheduled journey and no duplicate
-          booking."
-        style="rounded=1;whiteSpace=wrap;fillColor=#e1d5e7;fontSize=16;"
+        value="4. INSERT INTO audit.star_dust_events (...)"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="24"
-          y="645"
-          width="3550"
-          height="125"
+          x="634"
+          y="698"
+          width="392"
+          height="65"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c15"
-        value="2. OnActionExecutionAsync(&#xa;executing:
-          ActionExecutingContext,&#xa;next: ActionExecutionDelegate): Task"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="676"
-          y="805"
-          width="428"
-          height="96"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c16"
         style="endArrow=block;strokeWidth=2;"
         edge="1"
         parent="1">
@@ -397,144 +2297,180 @@
           relative="1"
           as="geometry">
           <mxPoint
-            x="660"
-            y="913"
+            x="620"
+            y="775"
             as="sourcePoint"/>
           <mxPoint
-            x="1120"
-            y="913"
+            x="1040"
+            y="775"
             as="targetPoint"/>
         </mxGeometry>
       </mxCell>
       <mxCell
         id="c17"
-        value="FILTER SETUP
-          (TransactionalAuditFilter.cs)&#xa;
-          IOptionsSnapshot&lt;AuditOptions&gt;.Value.Enabled
-          = true; verified identity supplies sub and
-          iss.&#xa;[AuditAction(&quot;booking.create&quot;,
-          AuditOperation.Create)] supplies action
-          metadata.&#xa;AuditContext.Enabled = true. Program.cs scopes the
-          SAME ApplicationDbContext and AuditContext for this request."
-        style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;fontSize=16;"
+        value="alt"
+        style="fontStyle=1;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="24"
-          y="950"
-          width="3550"
-          height="125"
+          x="40"
+          y="801"
+          width="55"
+          height="28"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c18"
-        value="3. context.Database.BeginTransactionAsync(ct)&#xa;:
-          Task&lt;IDbContextTransaction&gt;"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
+        value="[audit INSERT succeeds]"
+        style="text;whiteSpace=wrap;align=left;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="1136"
-          y="1110"
-          width="1808"
-          height="76"
+          x="110"
+          y="805"
+          width="1480"
+          height="34"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c19"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
+        value="5. INSERT acknowledged"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
         parent="1">
         <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1120"
-            y="1198"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="1198"
-            as="targetPoint"/>
-        </mxGeometry>
+          x="634"
+          y="866"
+          width="392"
+          height="45"
+          as="geometry"/>
       </mxCell>
       <mxCell
         id="c20"
-        value="4. BEGIN&#xa;(connection opened as star_dust_runtime)"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
         parent="1">
         <mxGeometry
-          x="2976"
-          y="1235"
-          width="428"
-          height="76"
-          as="geometry"/>
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="923"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="923"
+            as="targetPoint"/>
+        </mxGeometry>
       </mxCell>
       <mxCell
         id="c21"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
+        value="6. int = 1 audit state entry saved"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
         parent="1">
         <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="1323"
-            as="sourcePoint"/>
-          <mxPoint
-            x="3420"
-            y="1323"
-            as="targetPoint"/>
-        </mxGeometry>
+          x="214"
+          y="949"
+          width="392"
+          height="60"
+          as="geometry"/>
       </mxCell>
       <mxCell
         id="c22"
-        value="5. Transaction started"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
         parent="1">
         <mxGeometry
-          x="2976"
-          y="1360"
-          width="428"
-          height="41"
-          as="geometry"/>
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="1021"
+            as="sourcePoint"/>
+          <mxPoint
+            x="200"
+            y="1021"
+            as="targetPoint"/>
+        </mxGeometry>
       </mxCell>
       <mxCell
         id="c23"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
+        value="7. transaction.CommitAsync(ct): Task"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
         parent="1">
         <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="3420"
-            y="1413"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="1413"
-            as="targetPoint"/>
-        </mxGeometry>
+          x="214"
+          y="1047"
+          width="392"
+          height="65"
+          as="geometry"/>
       </mxCell>
       <mxCell
         id="c24"
-        value="6. transaction: IDbContextTransaction"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
         parent="1">
         <mxGeometry
-          x="1136"
-          y="1450"
-          width="1808"
-          height="41"
-          as="geometry"/>
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="200"
+            y="1124"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="1124"
+            as="targetPoint"/>
+        </mxGeometry>
       </mxCell>
       <mxCell
         id="c25"
+        value="8. COMMIT"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="634"
+          y="1150"
+          width="392"
+          height="40"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c26"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="1202"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="1202"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c27"
+        value="9. Commit acknowledged"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="634"
+          y="1228"
+          width="392"
+          height="45"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c28"
         style="endArrow=open;dashed=1;strokeWidth=2;"
         edge="1"
         parent="1">
@@ -542,113 +2478,57 @@
           relative="1"
           as="geometry">
           <mxPoint
-            x="2960"
-            y="1503"
+            x="1040"
+            y="1285"
             as="sourcePoint"/>
           <mxPoint
-            x="1120"
-            y="1503"
+            x="620"
+            y="1285"
             as="targetPoint"/>
         </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c26"
-        value="7. next(): Task&lt;ActionExecutedContext&gt;&#xa;Continuation
-          CALL: run the controller pipeline"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="676"
-          y="1540"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c27"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1120"
-            y="1628"
-            as="sourcePoint"/>
-          <mxPoint
-            x="660"
-            y="1628"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c28"
-        value="8. Create(request: CreateBookingRequest,&#xa;cancellationToken:
-          CancellationToken)&#xa;:
-          Task&lt;ActionResult&lt;CreateBookingResponse&gt;&gt;"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="676"
-          y="1665"
-          width="888"
-          height="96"
-          as="geometry"/>
       </mxCell>
       <mxCell
         id="c29"
-        style="endArrow=block;strokeWidth=2;"
+        value="10. Task completes; BOTH rows committed"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="214"
+          y="1311"
+          width="392"
+          height="65"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c30"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
         edge="1"
         parent="1">
         <mxGeometry
           relative="1"
           as="geometry">
           <mxPoint
-            x="660"
-            y="1773"
+            x="620"
+            y="1388"
             as="sourcePoint"/>
           <mxPoint
-            x="1580"
-            y="1773"
+            x="200"
+            y="1388"
             as="targetPoint"/>
         </mxGeometry>
       </mxCell>
       <mxCell
-        id="c30"
-        value="CONTROLLER INPUT PREPARATION
-          (BookingsController.Create)&#xa;User.FindFirstValue(&quot;sub&quot;):
-          string? supplies the trusted owner; a missing subject produces
-          Forbid().&#xa;Guid.Empty produces ValidationProblem(ModelState).
-          ContactEmail.Trim(): string normalizes email.&#xa;SpecialRequests
-          becomes null for blank input, otherwise Trim(): string. No
-          browser-provided owner is accepted."
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="1810"
-          width="3550"
-          height="125"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
         id="c31"
-        value="9. CreateAsync(userSubject: string,&#xa;journeyId: Guid,
-          numberOfTravelers: int,&#xa;contactEmail: string, specialRequests:
-          string?,&#xa;cancellationToken: CancellationToken)&#xa;:
-          Task&lt;BookingCreationResult&gt;"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
+        value="11. transaction.DisposeAsync(): ValueTask"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="1596"
-          y="1970"
-          width="428"
-          height="136"
+          x="214"
+          y="1414"
+          width="392"
+          height="65"
           as="geometry"/>
       </mxCell>
       <mxCell
@@ -660,95 +2540,30 @@
           relative="1"
           as="geometry">
           <mxPoint
-            x="1580"
-            y="2118"
+            x="200"
+            y="1491"
             as="sourcePoint"/>
           <mxPoint
-            x="2040"
-            y="2118"
+            x="620"
+            y="1491"
             as="targetPoint"/>
         </mxGeometry>
       </mxCell>
       <mxCell
         id="c33"
-        value="10. Journeys.AsNoTracking().Where(Id ==
-          journeyId)&#xa;.Select(route + station + ship
-          fields)&#xa;.SingleOrDefaultAsync(ct): Task&lt;projection?&gt;"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
+        value="12. ValueTask completes"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="2056"
-          y="2155"
-          width="888"
-          height="96"
+          x="214"
+          y="1517"
+          width="392"
+          height="45"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c34"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2040"
-            y="2263"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="2263"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c35"
-        value="11. Parameterized SELECT with related joins&#xa;parameter:
-          journeyId (UUID)"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2976"
-          y="2300"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c36"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="2388"
-            as="sourcePoint"/>
-          <mxPoint
-            x="3420"
-            y="2388"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c37"
-        value="12. One journey row and related names"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2976"
-          y="2425"
-          width="428"
-          height="41"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c38"
         style="endArrow=open;dashed=1;strokeWidth=2;"
         edge="1"
         parent="1">
@@ -756,28 +2571,89 @@
           relative="1"
           as="geometry">
           <mxPoint
-            x="3420"
-            y="2478"
+            x="620"
+            y="1574"
             as="sourcePoint"/>
           <mxPoint
-            x="2960"
-            y="2478"
+            x="200"
+            y="1574"
             as="targetPoint"/>
         </mxGeometry>
       </mxCell>
       <mxCell
-        id="c39"
-        value="13. Anonymous projection: Status,
-          LaunchStation,&#xa;Destination, Direction,
-          DepartureAtUtc,&#xa;ArrivalAtUtc, Spaceship"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
+        id="c35"
+        value="13. OnActionExecutionAsync Task completes&#xa;MVC may serialize
+          and send HTTP 201"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="2056"
-          y="2515"
-          width="888"
-          height="96"
+          x="214"
+          y="1600"
+          width="1232"
+          height="85"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c36"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="200"
+            y="1697"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1460"
+            y="1697"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c37"
+        style="endArrow=none;dashed=1;strokeColor=#777777;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="40"
+            y="1723"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1640"
+            y="1723"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c38"
+        value="[audit INSERT fails — no COMMIT was reached]"
+        style="text;whiteSpace=wrap;align=left;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="110"
+          y="1731"
+          width="1480"
+          height="35"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c39"
+        value="14. Provider error: PostgresException"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="634"
+          y="1789"
+          width="392"
+          height="65"
           as="geometry"/>
       </mxCell>
       <mxCell
@@ -789,60 +2665,58 @@
           relative="1"
           as="geometry">
           <mxPoint
-            x="2960"
-            y="2623"
+            x="1040"
+            y="1866"
             as="sourcePoint"/>
           <mxPoint
-            x="2040"
-            y="2623"
+            x="620"
+            y="1866"
             as="targetPoint"/>
         </mxGeometry>
       </mxCell>
       <mxCell
         id="c41"
-        value="14. Bookings.AsNoTracking().AnyAsync(&#xa;b =&gt; b.UserSubject
-          == userSubject&#xa;&amp;&amp; b.JourneyId == journeyId, ct):
-          Task&lt;bool&gt;"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
+        value="15. SaveChangesAsync faults:&#xa;DbUpdateException"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="2056"
-          y="2660"
-          width="888"
-          height="96"
+          x="214"
+          y="1892"
+          width="392"
+          height="75"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c42"
-        style="endArrow=block;strokeWidth=2;"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
         edge="1"
         parent="1">
         <mxGeometry
           relative="1"
           as="geometry">
           <mxPoint
-            x="2040"
-            y="2768"
+            x="620"
+            y="1979"
             as="sourcePoint"/>
           <mxPoint
-            x="2960"
-            y="2768"
+            x="200"
+            y="1979"
             as="targetPoint"/>
         </mxGeometry>
       </mxCell>
       <mxCell
         id="c43"
-        value="15. Parameterized SELECT EXISTS&#xa;parameters: userSubject,
-          journeyId"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
+        value="16. logger.LogError(exception, message, action)&#xa;: void;
+          then throw;"
+        style="text;whiteSpace=wrap;align=left;fontSize=16;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="2976"
-          y="2805"
-          width="428"
-          height="76"
+          x="305"
+          y="2005"
+          width="290"
+          height="92"
           as="geometry"/>
       </mxCell>
       <mxCell
@@ -854,93 +2728,40 @@
           relative="1"
           as="geometry">
           <mxPoint
-            x="2960"
-            y="2893"
+            x="200"
+            y="2020"
             as="sourcePoint"/>
           <mxPoint
-            x="3420"
-            y="2893"
+            x="200"
+            y="2090"
             as="targetPoint"/>
+          <Array
+            as="points">
+            <mxPoint
+              x="280"
+              y="2020"/>
+            <mxPoint
+              x="280"
+              y="2090"/>
+          </Array>
         </mxGeometry>
       </mxCell>
       <mxCell
         id="c45"
-        value="16. false (no existing booking)"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
+        value="17. await using -&gt; transaction.DisposeAsync()&#xa;:
+          ValueTask"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="2976"
-          y="2930"
-          width="428"
-          height="41"
+          x="214"
+          y="2125"
+          width="392"
+          height="80"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c46"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="3420"
-            y="2983"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="2983"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c47"
-        value="17. alreadyExists: bool = false"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2056"
-          y="3020"
-          width="888"
-          height="41"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c48"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="3073"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2040"
-            y="3073"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c49"
-        value="18. Bookings.Add(booking: Booking)&#xa;:
-          EntityEntry&lt;Booking&gt;"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2056"
-          y="3110"
-          width="888"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c50"
         style="endArrow=block;strokeWidth=2;"
         edge="1"
         parent="1">
@@ -948,27 +2769,88 @@
           relative="1"
           as="geometry">
           <mxPoint
-            x="2040"
-            y="3198"
+            x="200"
+            y="2217"
             as="sourcePoint"/>
           <mxPoint
-            x="2960"
-            y="3198"
+            x="620"
+            y="2217"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c47"
+        value="18. ROLLBACK (uncommitted transaction)"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="634"
+          y="2243"
+          width="392"
+          height="65"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c48"
+        style="endArrow=block;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="620"
+            y="2320"
+            as="sourcePoint"/>
+          <mxPoint
+            x="1040"
+            y="2320"
+            as="targetPoint"/>
+        </mxGeometry>
+      </mxCell>
+      <mxCell
+        id="c49"
+        value="19. Booking INSERT discarded"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
+        vertex="1"
+        parent="1">
+        <mxGeometry
+          x="634"
+          y="2346"
+          width="392"
+          height="55"
+          as="geometry"/>
+      </mxCell>
+      <mxCell
+        id="c50"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
+        edge="1"
+        parent="1">
+        <mxGeometry
+          relative="1"
+          as="geometry">
+          <mxPoint
+            x="1040"
+            y="2413"
+            as="sourcePoint"/>
+          <mxPoint
+            x="620"
+            y="2413"
             as="targetPoint"/>
         </mxGeometry>
       </mxCell>
       <mxCell
         id="c51"
-        value="19. EntityEntry&lt;Booking&gt;, tracked as Added&#xa;Booking
-          uses server-generated Id and BookedAtUtc"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
+        value="20. ValueTask completes"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="2056"
-          y="3235"
-          width="888"
-          height="76"
+          x="214"
+          y="2439"
+          width="392"
+          height="45"
           as="geometry"/>
       </mxCell>
       <mxCell
@@ -980,1565 +2862,59 @@
           relative="1"
           as="geometry">
           <mxPoint
-            x="2960"
-            y="3323"
+            x="620"
+            y="2496"
             as="sourcePoint"/>
           <mxPoint
-            x="2040"
-            y="3323"
+            x="200"
+            y="2496"
             as="targetPoint"/>
         </mxGeometry>
       </mxCell>
       <mxCell
         id="c53"
-        value="20. SaveChangesAsync(ct): Task&lt;int&gt;"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
+        value="21. Task faults -&gt; UseExceptionHandler()&#xa;HTTP 500
+          ProblemDetails, NOT the 201 result"
+        style="text;whiteSpace=wrap;align=center;fontSize=17;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="2056"
-          y="3360"
-          width="888"
-          height="76"
+          x="214"
+          y="2522"
+          width="1232"
+          height="90"
           as="geometry"/>
       </mxCell>
       <mxCell
         id="c54"
-        style="endArrow=block;strokeWidth=2;"
+        style="endArrow=open;dashed=1;strokeWidth=2;"
         edge="1"
         parent="1">
         <mxGeometry
           relative="1"
           as="geometry">
           <mxPoint
-            x="2040"
-            y="3448"
+            x="200"
+            y="2624"
             as="sourcePoint"/>
           <mxPoint
-            x="2960"
-            y="3448"
+            x="1460"
+            y="2624"
             as="targetPoint"/>
         </mxGeometry>
       </mxCell>
       <mxCell
         id="c55"
-        value="21. INSERT INTO public.bookings (...)&#xa;Booking fields are
-          SQL parameters"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
+        value="Lost COMMIT acknowledgement is ambiguous.&#xa;HTTP failure
+          alone does not prove rollback."
+        style="shape=note;whiteSpace=wrap;spacingRight=24;fontSize=16;"
         vertex="1"
         parent="1">
         <mxGeometry
-          x="2976"
-          y="3485"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c56"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="3573"
-            as="sourcePoint"/>
-          <mxPoint
-            x="3420"
-            y="3573"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c57"
-        value="22. INSERT acknowledged inside open transaction"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2976"
-          y="3610"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c58"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="3420"
-            y="3698"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="3698"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c59"
-        value="23. int = 1 state entry saved; NOT committed"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2056"
-          y="3735"
-          width="888"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c60"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="3823"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2040"
-            y="3823"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c61"
-        value="THE FIRST SaveChangesAsync IS NOT A COMMIT&#xa;The audit filter
-          already opened an explicit transaction. The booking is still
-          uncommitted.&#xa;EF Core may use internal savepoints; these do not
-          replace the outer transaction.&#xa;Do not return HTTP success yet: a
-          later audit failure must still undo this booking."
-        style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="3860"
-          width="3550"
-          height="125"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c62"
-        value="24. Capture(details: object,&#xa;resourceId: string? =
-          booking.Id.ToString()): void"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2056"
-          y="4020"
-          width="428"
-          height="86"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c63"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2040"
-            y="4118"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2500"
-            y="4118"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c64"
-        value="AuditContext.Capture
-          (Auditing/AuditContext.cs)&#xa;JsonSerializer.Serialize(details,
-          JsonSerializerOptions.Web): string -&gt;
-          AuditContext.Details.&#xa;Details: journeyId, numberOfTravelers,
-          launchStation, destination, direction, departureAtUtc, arrivalAtUtc,
-          spaceship.&#xa;ResourceId stores the booking ID. ContactEmail and
-          SpecialRequests are intentionally NOT included. No database write
-          here."
-        style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="4155"
-          width="3550"
-          height="125"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c65"
-        value="25. void completion; request-scoped Details and ResourceId set"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2056"
-          y="4315"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c66"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2500"
-            y="4403"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2040"
-            y="4403"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c67"
-        value="26. BookingCreationResult(&#xa;Outcome =
-          BookingCreationOutcome.Created,&#xa;Booking = booking)"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1596"
-          y="4440"
-          width="428"
-          height="96"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c68"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2040"
-            y="4548"
-            as="sourcePoint"/>
-          <mxPoint
-            x="1580"
-            y="4548"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c69"
-        value="CONTROLLER RESPONSE MAPPING (BookingsController.cs; local
-          method calls)&#xa;ToActionResult(result: BookingCreationResult):
-          ActionResult&lt;CreateBookingResponse&gt;&#xa;  -&gt;
-          ToResponse(booking: Booking): CreateBookingResponse&#xa;  -&gt;
-          ControllerBase.StatusCode(201, dto: object): ObjectResult; wrapped
-          as ActionResult&lt;CreateBookingResponse&gt;.&#xa;DTO: Id,
-          JourneyId, NumberOfTravelers, ContactEmail, SpecialRequests,
-          BookedAtUtc. This is only a prepared result, not a sent response."
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="4585"
-          width="3550"
-          height="145"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c70"
-        value="27. ActionResult&lt;CreateBookingResponse&gt;&#xa;wrapping
-          ObjectResult { StatusCode = 201, Value = dto }"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="676"
-          y="4765"
-          width="888"
-          height="86"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c71"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1580"
-            y="4863"
-            as="sourcePoint"/>
-          <mxPoint
-            x="660"
-            y="4863"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c72"
-        value="28. await next() returns ActionExecutedContext&#xa;Result =
-          ObjectResult(201); Exception = null;&#xa;Canceled = false"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="676"
-          y="4900"
-          width="428"
-          height="96"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c73"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="660"
-            y="5008"
-            as="sourcePoint"/>
-          <mxPoint
-            x="1120"
-            y="5008"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c74"
-        value="FILTER SUCCESS CHECKS
-          (TransactionalAuditFilter.OnActionExecutionAsync)&#xa;Result
-          implements IStatusCodeActionResult; status is 2xx;
-          HttpResponse.HasStarted = false; AuditContext.Details is
-          present.&#xa;The filter reads AuditContext.ResourceId and Details,
-          then constructs AuditEvent with server time, validated
-          sub/iss,&#xa;action = booking.create, operation = Create, booking
-          resource ID and HttpContext.TraceIdentifier."
-        style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="5045"
-          width="3550"
-          height="125"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c75"
-        value="29. AuditEvents.Add(auditEvent: AuditEvent)&#xa;:
-          EntityEntry&lt;AuditEvent&gt;"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1136"
-          y="5205"
-          width="1808"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c76"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1120"
-            y="5293"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="5293"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c77"
-        value="30. EntityEntry&lt;AuditEvent&gt;, tracked as Added"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1136"
-          y="5330"
-          width="1808"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c78"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="5418"
-            as="sourcePoint"/>
-          <mxPoint
-            x="1120"
-            y="5418"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c79"
-        value="31. SaveChangesAsync(ct): Task&lt;int&gt;"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1136"
-          y="5455"
-          width="1808"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c80"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1120"
-            y="5543"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="5543"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c81"
-        value="32. INSERT INTO audit.star_dust_events (...)&#xa;Same
-          connection and transaction as the booking"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2976"
-          y="5580"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c82"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="5668"
-            as="sourcePoint"/>
-          <mxPoint
-            x="3420"
-            y="5668"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c83"
-        value="33. Audit INSERT acknowledged (not committed yet)"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2976"
-          y="5705"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c84"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="3420"
-            y="5793"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="5793"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c85"
-        value="34. int = 1 audit state entry saved"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1136"
-          y="5830"
-          width="1808"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c86"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="5918"
-            as="sourcePoint"/>
-          <mxPoint
-            x="1120"
-            y="5918"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c87"
-        value="35. transaction.CommitAsync(ct):
-          Task&#xa;(IDbContextTransaction)"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1136"
-          y="5955"
-          width="1808"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c88"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1120"
-            y="6043"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="6043"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c89"
-        value="36. COMMIT"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2976"
-          y="6080"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c90"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="6168"
-            as="sourcePoint"/>
-          <mxPoint
-            x="3420"
-            y="6168"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c91"
-        value="37. Commit acknowledged: booking + audit persist together"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2976"
-          y="6205"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c92"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="3420"
-            y="6293"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="6293"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c93"
-        value="38. Task completes successfully (no result value)"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1136"
-          y="6330"
-          width="1808"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c94"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="6418"
-            as="sourcePoint"/>
-          <mxPoint
-            x="1120"
-            y="6418"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c95"
-        value="39. transaction.DisposeAsync(): ValueTask&#xa;await using
-          releases transaction resources"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1136"
-          y="6455"
-          width="1808"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c96"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1120"
-            y="6543"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="6543"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c97"
-        value="40. ValueTask completes; already committed"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1136"
-          y="6580"
-          width="1808"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c98"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="6668"
-            as="sourcePoint"/>
-          <mxPoint
-            x="1120"
-            y="6668"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c99"
-        value="41. OnActionExecutionAsync Task completes&#xa;MVC may now
-          execute the prepared result"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="676"
-          y="6705"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c100"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1120"
-            y="6793"
-            as="sourcePoint"/>
-          <mxPoint
-            x="660"
-            y="6793"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c101"
-        value="RESPONSE EXECUTION IS AFTER COMMIT&#xa;MVC's JSON output
-          formatter serializes CreateBookingResponse using configured
-          System.Text.Json options.&#xa;Only now does the runtime write HTTP
-          status, headers and JSON bytes. Client delivery is not part of the
-          database transaction."
-        style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="6830"
-          width="3550"
-          height="110"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c102"
-        value="42. HTTP 201 application/json&#xa;CreateBookingResponse as JSON"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="216"
-          y="6975"
-          width="428"
-          height="86"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c103"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="660"
-            y="7073"
-            as="sourcePoint"/>
-          <mxPoint
-            x="200"
-            y="7073"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c104"
-        value="CONFIGURATION / SCOPE&#xa;Audit:Enabled = false bypasses this
-          filter's transaction and audit work; normal business code still
-          runs.&#xa;This successful-operation contract does NOT record
-          ActionAttempted or rejected actions.&#xa;The second page shows a
-          failed audit INSERT after the booking INSERT; no booking or audit
-          row is committed."
-        style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="7110"
-          width="3550"
-          height="125"
-          as="geometry"/>
-      </mxCell>
-    </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram
-    id="page2"
-    name="2 - Audit INSERT failure rolls back booking">
-    <mxGraphModel
-      dx="1400"
-      dy="900"
-      grid="1"
-      gridSize="10"
-      guides="1"
-      tooltips="1"
-      connect="1"
-      arrows="1"
-      fold="1"
-      page="1"
-      pageScale="1"
-      pageWidth="3660"
-      pageHeight="2550"
-      math="0"
-      shadow="0">
-    <root>
-      <mxCell id="0"/>
-      <mxCell id="1" parent="0"/>
-      <mxCell
-        id="c1"
-        value="BOOKING CREATION + TRANSACTIONAL AUDIT"
-        style="text;fontSize=26;fontStyle=1;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="18"
-          width="3550"
-          height="50"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c2"
-        value="Same POST /api/bookings; same classes and request-scoped
-          instances as page 1.&#xa;Start at the audit-save checkpoint: the
-          booking INSERT succeeded, but NOTHING has committed."
-        style="text;whiteSpace=wrap;fontSize=17;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="78"
-          width="3550"
-          height="80"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c36"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="200"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="200"
-            y="2510"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c37"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="660"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="660"
-            y="2510"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c38"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1120"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="1120"
-            y="2510"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c39"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1580"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="1580"
-            y="2510"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c40"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2040"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2040"
-            y="2510"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c41"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2500"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2500"
-            y="2510"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c42"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="2510"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c43"
-        style="dashed=1;endArrow=none;strokeColor=#aaaaaa;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="3420"
-            y="300"
-            as="sourcePoint"/>
-          <mxPoint
-            x="3420"
-            y="2510"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c3"
-        value="HTTP caller&#xa;Browser / API client"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="10"
-          y="190"
-          width="380"
-          height="110"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c4"
-        value="ASP.NET Core runtime&#xa;Program.cs&#xa;MVC + exception handler"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="470"
-          y="190"
-          width="380"
-          height="110"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c5"
-        value="TransactionalAuditFilter&#xa;Auditing/&#xa;
-          TransactionalAuditFilter.cs"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="930"
-          y="190"
-          width="380"
-          height="110"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c6"
-        value="BookingsController&#xa;Controllers/&#xa;BookingsController.cs"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1390"
-          y="190"
-          width="380"
-          height="110"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c7"
-        value="BookingService&#xa;Services/Bookings/&#xa;BookingService.cs"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1850"
-          y="190"
-          width="380"
-          height="110"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c8"
-        value="AuditContext&#xa;Auditing/AuditContext.cs&#xa;Request-scoped"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2310"
-          y="190"
-          width="380"
-          height="110"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c9"
-        value="ApplicationDbContext&#xa;
-          Persistence/ApplicationDbContext.cs&#xa;EF
-          Core / Npgsql / transaction"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2770"
-          y="190"
-          width="380"
-          height="110"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c10"
-        value="PostgreSQL&#xa;Same application database&#xa;public + audit
-          schemas"
-        style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="3230"
-          y="190"
-          width="380"
-          height="110"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c11"
-        value="Reading key: solid = call / SQL command; dashed = awaited
-          return / completion.&#xa;Signatures show declared async return
-          types; return arrows show awaited values.&#xa;ct means
-          cancellationToken: CancellationToken, from
-          HttpContext.RequestAborted.&#xa;SQL is schematic; all commands use
-          the same request transaction."
-        style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="330"
-          width="3550"
-          height="125"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c12"
-        value="CHECKPOINT FROM PAGE 1&#xa;The transaction is open.
-          BookingService.CreateAsync already saved the booking and captured
-          audit details.&#xa;The controller prepared ObjectResult(201), but
-          MVC has not sent it. The filter has added AuditEvent to the shared
-          context.&#xa;This page illustrates an audit INSERT error (for
-          example a PostgreSQL permission error or a deliberate test trigger)."
-        style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="500"
-          width="3550"
-          height="135"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c13"
-        value="1. SaveChangesAsync(ct): Task&lt;int&gt;"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1136"
-          y="670"
-          width="1808"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c14"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1120"
-            y="758"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="758"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c15"
-        value="2. INSERT INTO audit.star_dust_events (...)&#xa;Same
-          transaction as the uncommitted booking"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2976"
-          y="795"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c16"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="883"
-            as="sourcePoint"/>
-          <mxPoint
-            x="3420"
-            y="883"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c17"
-        value="3. PostgreSQL rejects INSERT&#xa;PostgresException / provider
-          error"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2976"
-          y="920"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c18"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="3420"
-            y="1008"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="1008"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c19"
-        value="4. SaveChangesAsync faults&#xa;DbUpdateException wraps the
-          provider error"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1136"
-          y="1045"
-          width="1808"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c20"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="1133"
-            as="sourcePoint"/>
-          <mxPoint
-            x="1120"
-            y="1133"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c21"
-        value="CATCH BLOCK
-          (TransactionalAuditFilter.cs)&#xa;logger.LogError(exception,
-          &quot;Transactional audit boundary failed for {AuditAction}&quot;,
-          metadata.Action): void.&#xa;This is an operational diagnostic log,
-          NOT a replacement audit row. The filter then executes
-          throw;.&#xa;Before the exception escapes, await using disposes the
-          transaction; the successful-path CommitAsync call was never reached."
-        style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="1170"
-          width="3550"
-          height="135"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c22"
-        value="5. transaction.DisposeAsync(): ValueTask&#xa;Uncommitted
-          IDbContextTransaction is disposed"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1136"
-          y="1340"
-          width="1808"
-          height="86"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c23"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1120"
-            y="1438"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="1438"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c24"
-        value="6. ROLLBACK / uncommitted transaction cleanup&#xa;Npgsql
-          releases the transaction"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2976"
-          y="1475"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c25"
-        style="endArrow=block;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="1563"
-            as="sourcePoint"/>
-          <mxPoint
-            x="3420"
-            y="1563"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c26"
-        value="7. Transaction discarded&#xa;Neither booking nor audit row
-          persists"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="2976"
-          y="1600"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c27"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="3420"
-            y="1688"
-            as="sourcePoint"/>
-          <mxPoint
-            x="2960"
-            y="1688"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c28"
-        value="8. ValueTask completes; database resources released"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="1136"
-          y="1725"
-          width="1808"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c29"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="2960"
-            y="1813"
-            as="sourcePoint"/>
-          <mxPoint
-            x="1120"
-            y="1813"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c30"
-        value="9. OnActionExecutionAsync Task faults&#xa;Original exception
-          propagates"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="676"
-          y="1850"
-          width="428"
-          height="76"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c31"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="1120"
-            y="1938"
-            as="sourcePoint"/>
-          <mxPoint
-            x="660"
-            y="1938"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c32"
-        value="GLOBAL EXCEPTION HANDLER
-          (Program.cs)&#xa;app.UseExceptionHandler() converts the unhandled
-          exception into an HTTP 500 ProblemDetails response.&#xa;The prepared
-          201 booking result is NOT executed. No booking data is released as a
-          successful response.&#xa;Auditing is fail-closed: an audit INSERT
-          error prevents business commit."
-        style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="1975"
-          width="3550"
-          height="125"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c33"
-        value="10. HTTP 500 application/problem+json&#xa;ProblemDetails (not
-          CreateBookingResponse)"
-        style="text;whiteSpace=wrap;align=center;fontSize=15;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="216"
-          y="2135"
-          width="428"
-          height="86"
-          as="geometry"/>
-      </mxCell>
-      <mxCell
-        id="c34"
-        style="endArrow=open;dashed=1;strokeWidth=2;"
-        edge="1"
-        parent="1">
-        <mxGeometry
-          relative="1"
-          as="geometry">
-          <mxPoint
-            x="660"
-            y="2233"
-            as="sourcePoint"/>
-          <mxPoint
-            x="200"
-            y="2233"
-            as="targetPoint"/>
-        </mxGeometry>
-      </mxCell>
-      <mxCell
-        id="c35"
-        value="OTHER EXIT PATHS IN THE SAME FILTER&#xa;Controller exception,
-          canceled execution or non-2xx result -&gt;
-          transaction.RollbackAsync(CancellationToken.None): Task.&#xa;The
-          existing rejection/exception then continues through MVC; it is NOT
-          recorded as a successful audit action.&#xa;Missing audit metadata or
-          required details also fails closed. Authentication/authorization can
-          reject before this filter.&#xa;Commit/network failures can leave the
-          client uncertain about outcome; do not infer rollback merely from a
-          failed HTTP response."
-        style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;fontSize=16;"
-        vertex="1"
-        parent="1">
-        <mxGeometry
-          x="24"
-          y="2270"
-          width="3550"
-          height="145"
+          x="230"
+          y="2690"
+          width="300"
+          height="100"
           as="geometry"/>
       </mxCell>
     </root>
