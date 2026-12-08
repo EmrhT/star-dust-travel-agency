@@ -2,9 +2,10 @@
 
 This is step 3 of `audit-logging-design.md`, for the existing migrated Star Dust
 database. Run commands from the repository root. Nothing is provisioned
-automatically at application startup. Steps 1 through 6 have been completed
-and verified locally. They remain below for reproducible setup. The new audit
-filter is enabled in source and needs a backend image rebuild to deploy.
+automatically at application startup. Steps 1 through 7 have been completed
+locally, including the image rebuild and inspection of real browser audit rows
+on December 6, 2026. Auditing is deployed and enabled. The commands remain below
+for reproducible setup, not as pending work for the existing local stack.
 
 ## Roles and ownership
 
@@ -124,7 +125,7 @@ Expected before applying the audit migration:
 - The parent-membership report is empty.
 - `audit_table_migration_applied` is false; the table-privilege report is empty.
 
-After the next migration, rerun this inspection. Runtime must have only INSERT
+After applying the audit migration, rerun this inspection. Runtime needs INSERT
 on `audit.star_dust_events`, reviewer only SELECT, developer neither, and the
 migrator full owner rights. Default privileges apply only to objects created
 by the specified role: the audit migration MUST run as `star_dust_migrator`.
@@ -165,9 +166,10 @@ docker compose exec -T frontend \
   wget -qO- http://backend:8080/health/ready
 ```
 
-Expect `Healthy`. Then check the existing journey/booking screens. The audit
-table is not queried by current code, so its pending migration does not block
-this runtime change. Apply step 6 before deploying the new enabled audit filter.
+Expect `Healthy`. On a fresh setup, apply step 6 before deploying the enabled
+audit filter in step 7 or checking audited journey/booking endpoints. The
+enabled filter requires the audit table. The current local stack has already
+completed both steps; no migration or rebuild is pending.
 
 ## 6. Apply the migration under its owner
 
@@ -216,9 +218,9 @@ grants give runtime INSERT and reviewer SELECT on the new audit table.
 After success, rerun step 4's inspection script. The audit-table flag should be
 true, and its permission matrix should match the documented roles. There is
 no need to rerun provisioning just to apply the default grants. No backend
-restart is needed for this table-only change. The transaction filter is a
-separate code change that now exists in source. Until that code is deployed,
-the new table should remain empty.
+restart is needed for this table-only change. Deploying the transaction filter
+is a separate step described below. A fresh table may remain empty before that
+deployment; the existing local stack is already deployed and has audit rows.
 
 Keep bootstrap credentials for recovery and future provisioning. Do not demote
 or delete the initialization role, change Keycloak credentials, or delete the
@@ -226,7 +228,8 @@ PostgreSQL volume as part of this setup.
 
 ## 7. Deploy the transactional filter
 
-After step 6 is verified, rebuild and start the backend with the new code:
+Completed locally and verified on December 6, 2026. For a fresh setup or later
+code deployment, verify step 6 before rebuilding and starting the backend:
 
 ```bash
 docker compose up -d --build --wait backend
@@ -238,7 +241,7 @@ If other services are stopped, restore them before browser checks:
 docker compose up -d --wait keycloak frontend
 ```
 
-The checked-in Audit.Enabled value is true. View journeys and owned bookings
+The checked-in `Audit:Enabled` value is true. View journeys and owned bookings
 in the browser, then optionally create a booking. Successful operations should
 now insert rows in audit.star_dust_events. Audit reviewers or an administrator
 can inspect those rows; the application runtime cannot read its own audit log.
@@ -262,6 +265,17 @@ plan, both login passwords are set, and backend readiness opened a connection
 as `star_dust_runtime`. The four previous migrations are applied; the audit
 migration was then verified applied under its expected owner. Password setup was
 checked without displaying stored password hashes or plaintext secrets.
+
+After the application images were rebuilt, the December 6, 2026 read-only
+inspection found 18 browser-generated audit events covering all five actions.
+The booking creation record matched its owner, booking ID, journey, traveler
+count, route, direction, timestamps, and spaceship in the business tables.
+Journey generation and subsequent read counts were consistent. Required audit
+metadata was populated, payloads contained the expected allowlisted fields,
+and runtime/reviewer/developer privileges retained their intended separation.
+This completes local deployment and browser verification. Concurrency overhead
+measurement remains pending; successful live rows do not replace isolated
+transaction-failure tests.
 
 ## PostgreSQL references
 

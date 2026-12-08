@@ -23,15 +23,19 @@ the business database but lives in a separately protected `audit` schema.
 - [x] Apply the reviewed migration explicitly through the .NET CLI.
   - [x] Verify the live runtime login and prepare the migration-owner command.
 - [x] Add shared transaction enforcement and allowlisted audit details.
-- [ ] Verify actual PostgreSQL atomicity, coverage, and RBAC permissions.
+- [x] Verify actual PostgreSQL atomicity, coverage, and RBAC permissions.
   - [x] Verify live schema, owner, primary-key-only index, and effective grants.
   - [x] Test HTTP commits, rollback, identity, and exclusions in PostgreSQL 18.
-  - [ ] Verify audit rows from the rebuilt application's real browser requests.
+  - [x] Verify audit rows from the rebuilt application's real browser requests.
 - [x] Document booking/audit commit and rollback in a method-level draw.io flow.
 - [ ] Measure concurrency overhead.
 
-Transactional auditing is implemented and `Audit.Enabled` is now true in source.
-Rebuild the backend image to deploy it; no additional migration is required.
+Transactional auditing is deployed locally with `Audit:Enabled` set to true.
+On December 6, 2026, read-only inspection verified 18 browser-generated audit
+events across all five actions, booking details against business records,
+journey counts, and effective audit permissions. Commit/rollback behavior was
+verified separately in isolated PostgreSQL tests. Concurrency overhead remains
+unmeasured; no additional migration or deployment is pending for this slice.
 The current flow is in
 [booking audit sequence][booking-audit].
 The earlier Elasticsearch diagram is retained only as a superseded proposal.

@@ -4,8 +4,10 @@
 
 This is an approved extension to the completed learning project. The audit
 schema, table migration, and roles have been applied and verified in the local
-stack. Transactional request enforcement is implemented and tested against an
-isolated PostgreSQL 18 database. Rebuild the backend image to deploy the code.
+stack. Transactional request enforcement is deployed locally with auditing
+enabled. Commit/rollback behavior was tested against isolated PostgreSQL 18;
+real browser audit rows were inspected on December 6, 2026. Concurrency
+overhead has not yet been measured.
 
 PostgreSQL is the audit destination. The existing application database contains
 an `audit` schema with one table per application: `audit.star_dust_events` for
@@ -209,6 +211,19 @@ missing metadata/details, and rollback after an action rejection or exception.
 Assertions use fresh administrator connections outside the request transaction.
 Private contact details and notes are checked to be absent from audit payloads.
 
-Next checkpoints: verify real browser audit rows after deployment and measure
-concurrency overhead. The transactional booking sequence now documents the
-implemented flow instead of the earlier Elasticsearch proposal.
+After the image rebuild, read-only inspection on December 6, 2026 verified 18
+events across all five audited actions: eight journey reads, seven booking
+reads, one week generation, one booking creation, and one system-status read.
+Every event and request identifier was distinct, required metadata was present,
+and all details payloads were JSON objects with the expected allowlisted keys.
+The booking audit's owner, resource ID, journey, traveler count, route labels,
+direction, timestamps, and spaceship matched the business records. Generation
+recorded 60 journeys, followed by a read returning 60; database counts matched
+the application's UTC+3 week boundaries. Effective grants and the sole
+primary-key index were also confirmed. These successful browser operations
+complement, rather than replace, the isolated rollback and withheld-read tests.
+
+The remaining checkpoint is measuring concurrency overhead. The transactional
+booking sequence documents the implemented flow instead of the earlier
+Elasticsearch proposal. No additional migration or deployment is pending for
+this slice.
